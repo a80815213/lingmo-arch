@@ -21,10 +21,10 @@ build() {
   mkdir -p .cargo
   cat > .cargo/config.toml <<'TOML'
 [source.crates-io]
-replace-with = "sparse-crates-io"
+replace-with = "my-sparse"
 
-[source.sparse-crates-io]
-registry = "sparse+https://index.crates.io/"
+[source.my-sparse]
+registry = "https://index.crates.io/"
 TOML
   cargo build --release
 }
