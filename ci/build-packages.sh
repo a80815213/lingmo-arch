@@ -84,11 +84,20 @@ pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 # Arch's rust package ships a vendored-source config that replaces crates.io
 # with a local directory (/usr/share/cargo/registry). Nothing populates that
 # directory, so cargo looks for `base64` on disk, finds nothing, and reports
-# "no matching package named `base64` found". Remove the config so cargo
-# downloads from the real crates.io instead.
-for f in /usr/share/cargo/config.toml /usr/share/cargo/config; do
-  [ -f "$f" ] && rm -f "$f" && say "removed $f (vendored cargo source)"
+# "no matching package named `base64` found". Find and remove every cargo
+# config that sets up this replacement, wherever it lives.
+# Search everywhere cargo can read a config from, not just the obvious
+# paths -- Arch has been known to put it in unexpected places.
+for f in $(find /usr/share/cargo /etc/cargo /usr/share/rust /usr/lib/rustlib \( -name config.toml -o -name config \) 2>/dev/null); do
+  if grep -ql 'replace-with\|vendored-sources' "$f" 2>/dev/null; then
+    rm -f "$f" && say "removed $f (vendored cargo source)"
+  fi
 done
+# Also check if the config is compiled into the cargo binary itself by
+# looking for the vendored-source string in the binary.
+if strings /usr/bin/cargo 2>/dev/null | grep -q 'vendored-sources'; then
+  say "cargo binary itself carries vendored-source config; overriding via project config"
+fi
 mkdir -p /usr/share/cargo/registry
 
 # Pacman hooks are written for real machines: they load kernel modules,

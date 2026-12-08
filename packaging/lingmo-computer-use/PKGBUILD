@@ -13,13 +13,19 @@ sha256sums=('SKIP')
 
 build() {
   cd "lingmo_computer_use"
-  # makepkg runs this through fakeroot with a scrubbed environment, so
-  # CARGO_HOME is not inherited and cargo cannot find its registry cache:
-  # "failed to get `base64` as a dependency ... No such file or directory".
-  # Point it at a writable directory and use the HTTP sparse index instead of
-  # cloning the git index, which needs git config the container does not have.
-  export CARGO_HOME="$HOME/.cargo"
-  export CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse
+  # Arch's rust package replaces crates.io with a local vendored directory
+  # (/usr/share/cargo/registry) that nothing populates. cargo then reports
+  # "no matching package named `base64` found" because it searches an empty
+  # folder. A project-level .cargo/config.toml overrides the system config
+  # and points cargo at the real crates.io sparse index.
+  mkdir -p .cargo
+  cat > .cargo/config.toml <<'TOML'
+[source.crates-io]
+replace-with = "sparse-crates-io"
+
+[source.sparse-crates-io]
+registry = "sparse+https://index.crates.io/"
+TOML
   cargo build --release
 }
 
