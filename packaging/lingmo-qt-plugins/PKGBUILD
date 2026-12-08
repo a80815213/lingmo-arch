@@ -29,6 +29,7 @@ makedepends=(
   'ninja'
   'git'
   'gtest'
+  'qt6-tools'
 )
 source=("git+https://github.com/LingmoOS/lingmo_qt_plugins.git#commit=75654292ae4280914f521c4678c1271f6d7a7335")
 sha256sums=('SKIP')

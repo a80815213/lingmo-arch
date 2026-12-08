@@ -213,7 +213,12 @@ if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
        --list-secret-keys --with-colons 2>/dev/null | grep -q '^sec:'; then
     SIG_COUNT=0
     for f in "$REPO"/*.pkg.tar.zst; do
-      if sudo -u "$BUILDER" gpg --batch --homedir "$KEY_HOME" \
+      # --yes: packages restored from the cache already carry a .sig from the
+      # run that built them, and gpg refuses to overwrite an existing output
+      # file in batch mode. Without it every reused package fails to sign and
+      # the published repository ends up with unsigned packages, which pacman
+      # then rejects because SigLevel is Required.
+      if sudo -u "$BUILDER" gpg --batch --yes --homedir "$KEY_HOME" \
            --detach-sign --output "$f.sig" "$f" 2>/dev/null; then
         SIG_COUNT=$((SIG_COUNT + 1))
       else
