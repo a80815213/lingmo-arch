@@ -2,6 +2,7 @@
 pkgname=lingmo-computer-use
 pkgver=1.0.0
 pkgrel=1
+pkgrel=2
 pkgdesc="Lingmo Desktop — lingmo_computer_use"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_computer_use"
@@ -13,13 +14,13 @@ sha256sums=('SKIP')
 
 prepare() {
   cd "lingmo_computer_use"
-  # Arch's rust package ships a vendored-source config that replaces
-  # crates.io with /usr/share/cargo/registry, a directory nothing populates.
-  # cargo then reports "no matching package named `base64` found" because
-  # it searches an empty folder. Remove the config so cargo downloads from
-  # the real crates.io. Runs after makedepends are installed, so the file
-  # exists. sudo is needed because /usr/share/cargo/ is root-owned.
-  sudo rm -f /usr/share/cargo/config.toml /usr/share/cargo/config 2>/dev/null
+  # The project ships .cargo/config.toml that builds offline against the
+  # crates the Debian packages install into /usr/share/cargo/registry, and
+  # sets [net] offline = true. On Arch that directory is empty and nothing
+  # populates it, so cargo fails with "no matching package named `base64`
+  # found". Drop the project config so cargo resolves every crate from the
+  # real crates.io instead.
+  rm -f .cargo/config.toml .cargo/config
 }
 
 build() {
