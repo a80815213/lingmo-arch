@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-framework
 pkgver=1.0.r8b34a2ba
-pkgrel=3
+pkgrel=4
 pkgdesc="Lingmo Desktop — lingmo_framework"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-framework"
@@ -15,6 +15,7 @@ depends=(
   'pipewire-pulse'
   'upower'
   'wireplumber'
+  'icu' 'libpng'
 )
 makedepends=(
   'cmake'
