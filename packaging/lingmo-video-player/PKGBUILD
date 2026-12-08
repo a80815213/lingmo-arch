@@ -13,6 +13,8 @@ makedepends=(
   'icu'
   'mpv'
   'pkgconf'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo_video_player.git#commit=0306ea335323d3e6aa3b4781d8d32ec562531af1")
 sha256sums=('SKIP')
@@ -23,6 +25,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

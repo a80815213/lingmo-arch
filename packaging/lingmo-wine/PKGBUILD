@@ -19,6 +19,8 @@ makedepends=(
   'gettext'
   'dbus'
   'python'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-wine.git#commit=818561b792b710c4840b3251726f9f911a1c69df")
 sha256sums=('SKIP')
@@ -29,6 +31,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

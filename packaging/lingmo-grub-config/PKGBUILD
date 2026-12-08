@@ -7,7 +7,7 @@ arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-grub-config"
 license=('GPL-3.0-or-later')
 depends=('grub')
-makedepends=('cmake')
+makedepends=('cmake' 'ninja' 'git')
 source=("git+https://github.com/LingmoOS/lingmo-grub-config.git#commit=e9fc35588d7c751f0f35e5365f982860e15487fd")
 sha256sums=('SKIP')
 
@@ -17,6 +17,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

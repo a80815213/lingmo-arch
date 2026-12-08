@@ -11,6 +11,8 @@ makedepends=(
   'cmake'
   'gettext'
   'lingmo-sdk'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-reminders.git#commit=28bfaf52ae8ce77c194701a633850a766e88373c")
 sha256sums=('SKIP')
@@ -21,6 +23,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

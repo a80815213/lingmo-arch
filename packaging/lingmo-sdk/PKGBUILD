@@ -31,6 +31,7 @@ makedepends=(
   'libheif'
   'libjxl'
   'lingmo-graphics'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-sdk.git#commit=fb667a11d966f6286374f69e7001e90557d7092a")
 sha256sums=('SKIP')
@@ -39,7 +40,10 @@ prepare() {
   cd "lingmo-sdk"
   # Skia is not vendored: the script clones the pinned revision from
   # skia.googlesource.com and fetches the GN binary its build needs.
-  scripts/fetch-skia.sh
+  #
+  # Called through bash on purpose. Upstream stores it as mode 644, so
+  # running it directly fails with "Permission denied" in the git checkout.
+  bash scripts/fetch-skia.sh
 }
 
 build() {
@@ -48,6 +52,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

@@ -13,6 +13,7 @@ makedepends=(
   'pkgconf'
   'freetype2'
   'libpng'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-graphics.git#commit=e91e2a4824ce90a87ecc1343915d28ea3eb239ff")
 sha256sums=('SKIP')
@@ -23,6 +24,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

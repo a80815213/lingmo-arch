@@ -11,6 +11,8 @@ makedepends=(
   'cmake'
   'lingmo-sdk'
   'pkgconf'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-image-viewer.git#commit=b6724168874b6c9fb5c5afbaa36f675b993755fb")
 sha256sums=('SKIP')
@@ -21,6 +23,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

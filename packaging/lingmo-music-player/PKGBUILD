@@ -15,6 +15,8 @@ makedepends=(
   'gettext'
   'mpv'
   'lingmo-sdk'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-music-player.git#commit=35cca9820a3b1f79986cb3bda7435299337d7a05")
 sha256sums=('SKIP')
@@ -25,6 +27,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

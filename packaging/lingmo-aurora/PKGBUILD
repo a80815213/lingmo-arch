@@ -31,6 +31,8 @@ makedepends=(
   'fontconfig'
   'icu'
   'libxcb'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/aurora.git#commit=a9fc19b275348c59c1f7f222cb1f13fab2a2aafb")
 sha256sums=('SKIP')
@@ -41,6 +43,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

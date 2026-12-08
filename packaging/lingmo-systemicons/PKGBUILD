@@ -11,6 +11,8 @@ makedepends=(
   'python'
   'cmake'
   'gtk-update-icon-cache'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-systemicons.git#commit=7a6738c047e2bac0b9a158fdb56d10361711af65")
 sha256sums=('SKIP')
@@ -21,6 +23,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

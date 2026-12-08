@@ -14,6 +14,8 @@ makedepends=(
   'pcre2'
   'libxkbcommon'
   'pkgconf'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-terminal.git#commit=a27a462d4624cc4a14c321012b156792da167db5")
 sha256sums=('SKIP')
@@ -24,6 +26,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

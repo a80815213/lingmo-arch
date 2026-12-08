@@ -31,6 +31,8 @@ makedepends=(
   'libzip'
   'pkgconf'
   'zlib'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-filemanager.git#commit=1982b4a261b3a11a94ecfa31c2297df7b5f6183a")
 sha256sums=('SKIP')
@@ -41,6 +43,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

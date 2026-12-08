@@ -16,6 +16,8 @@ makedepends=(
   'gettext'
   'lingmo-sdk'
   'lingmo-framework'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-image-writer.git#commit=0d0d13b1dc48c3bbacd526fb6474f8c21d0a1a3a")
 sha256sums=('SKIP')
@@ -26,6 +28,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

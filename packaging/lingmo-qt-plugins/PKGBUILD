@@ -26,6 +26,8 @@ makedepends=(
   'kf6-i18n'
   'kf6-iconthemes'
   'kf6-windowsystem'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo_qt_plugins.git#commit=75654292ae4280914f521c4678c1271f6d7a7335")
 sha256sums=('SKIP')
@@ -36,6 +38,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

@@ -139,7 +139,7 @@ jobs:
           <p class="sub">Lingmo 桌面环境的 Arch Linux pacman 仓库</p>
 
           <h2>一键安装</h2>
-          <p>在 <strong>Arch Linux</strong>（或 CachyOS、Manjaro、Garuda 等衍生版）上执行：</p>
+          <p>在 <strong>Arch Linux</strong>（及其衍生版）上执行：</p>
           <div class="cmd"><code>curl -fsSL https://a80815213.github.io/lingmo-arch/install.sh | sudo bash</code></div>
           <p>脚本自动：添加仓库 → 导入签名公钥 → 刷新数据库 → 安装
           <code>lingmo-desktop</code> → 启用 seatd。可重复运行，不会重复添加。</p>

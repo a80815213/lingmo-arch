@@ -34,6 +34,8 @@ makedepends=(
   'python'
   'qt6-declarative'
   'qt6-base'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-installer.git#commit=520f7d2de6566d1a64c3c88d15c4c4c637ea1c67")
 sha256sums=('SKIP')
@@ -44,6 +46,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

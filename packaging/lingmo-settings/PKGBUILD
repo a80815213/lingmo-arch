@@ -24,6 +24,8 @@ makedepends=(
   'libxcursor'
   'libxkbcommon'
   'pkgconf'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo_settings.git#commit=e8f4a0f9ca4ab6a8e6ac7e8dcf5d21674d874314")
 sha256sums=('SKIP')
@@ -34,6 +36,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

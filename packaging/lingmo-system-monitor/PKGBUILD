@@ -12,6 +12,8 @@ makedepends=(
   'lingmo-sdk'
   'icu'
   'pkgconf'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo_system_monitor.git#commit=c895d5855842420cdddcbc57df29ced804ee9b5c")
 sha256sums=('SKIP')
@@ -22,6 +24,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

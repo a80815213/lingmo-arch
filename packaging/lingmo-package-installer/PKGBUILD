@@ -15,6 +15,8 @@ makedepends=(
   'cmake'
   'lingmo-sdk'
   'pkgconf'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-package-installer.git#commit=0cf5b9e4b15b5b1395cf8beba0b4007e3a5ccc89")
 sha256sums=('SKIP')
@@ -25,6 +27,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

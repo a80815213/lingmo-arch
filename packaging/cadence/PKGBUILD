@@ -11,6 +11,8 @@ makedepends=(
   'cmake'
   'gcc'
   'pkgconf'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/cadence.git#commit=84076e5fcbadda1af2d32705c9c7d784731c76cb")
 sha256sums=('SKIP')
@@ -21,6 +23,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

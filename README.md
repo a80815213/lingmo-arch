@@ -5,7 +5,7 @@ Lingmo 桌面环境移植到 **Arch Linux** 的打包仓库。
 LingmoOS 官方面向 Debian，这套包把它的桌面环境（compositor、SDK、会话服务、
 应用）编成 Arch 的 pacman 包，发布成可以直接 `pacman -S` 的仓库。
 
-目标很简单：让一个已经在跑 Arch Linux（或 CachyOS、Manjaro、Garuda 等衍生版）
+目标很简单：让一个已经在跑 Arch Linux（或任意衍生版）
 的人，加一个仓库、`pacman -S lingmo-desktop`，重启后就能在登录界面选到 Lingmo。
 不需要重装系统，不需要 ISO。
 
@@ -29,7 +29,7 @@ AUR 引导包只做一件事：把签名公钥导入 pacman 的 keyring、把 `[
 
 ### 前提
 
-- **操作系统**：Arch Linux 或任意衍生版（CachyOS、Manjaro、Garuda 等均可）
+- **操作系统**：Arch Linux 或任意衍生版（Manjaro、EndeavourOS、Garuda 等均可）
 - **架构**：x86_64
 - **磁盘空间**：安装后约 2–3 GB；安装过程需要约 5 GB 临时空间
 - **网络**：能访问 GitHub Pages（`a80815213.github.io`）

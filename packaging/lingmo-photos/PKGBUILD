@@ -14,6 +14,8 @@ makedepends=(
   'gtest'
   'sqlite'
   'lingmo-sdk'
+  'ninja'
+  'git'
 )
 source=("git+https://github.com/LingmoOS/lingmo-photos.git#commit=ae303038f646025be218ea42d06cde32008da6f3")
 sha256sums=('SKIP')
@@ -24,6 +26,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DBUILD_TESTING=OFF
   cmake --build build
 }

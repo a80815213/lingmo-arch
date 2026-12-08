@@ -24,6 +24,21 @@ _trust_key() {
 _add_repo() {
     local sig="${1:-Required DatabaseOptional}"
     grep -qxF "[$_repo_name]" /etc/pacman.conf && return 0
+    # A section pointing at a database that is not there yet is worse than no
+    # section at all: pacman then fails every transaction with
+    # "could not prepare transaction (could not find database)". Verify the
+    # database is actually served before writing anything.
+    if command -v curl >/dev/null; then
+        if ! curl -fsS --max-time 15 -o /dev/null "$_repo_url/$_repo_name.db"; then
+            cat <<EOF >&2
+warning: $_repo_url/$_repo_name.db is not reachable, so the
+         [$_repo_name] repository was NOT added. Adding it now would make
+         every pacman transaction fail. Check your network, then reinstall
+         this package once the repository is published.
+EOF
+            return 1
+        fi
+    fi
     # One backup, taken the first time only.
     [[ -f /etc/pacman.conf.lingmo-arch.bak ]] || \
         cp -a /etc/pacman.conf /etc/pacman.conf.lingmo-arch.bak
