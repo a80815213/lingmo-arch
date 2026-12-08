@@ -11,6 +11,19 @@ makedepends=('rust' 'git')
 source=("git+https://github.com/LingmoOS/lingmo_computer_use.git#commit=fa62daac901eab17ccd14762ca962f846ccb506c")
 sha256sums=('SKIP')
 
+prepare() {
+  cd "lingmo_computer_use"
+  # Arch's rust package ships a vendored-source config that replaces
+  # crates.io with /usr/share/cargo/registry, a directory nothing populates.
+  # cargo then reports "no matching package named `base64` found" because
+  # it searches an empty folder. Remove the config so cargo downloads from
+  # the real crates.io. This runs after makedepends are installed, so the
+  # config file exists by now.
+  for f in /usr/share/cargo/config.toml /usr/share/cargo/config; do
+    [ -f "$f" ] && rm -f "$f"
+  done
+}
+
 build() {
   cd "lingmo_computer_use"
   cargo build --release

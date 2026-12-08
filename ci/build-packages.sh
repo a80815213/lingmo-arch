@@ -81,20 +81,6 @@ say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 say "toolchain"
 pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 
-# Arch's rust package replaces crates.io with a vendored directory. The
-# config can live in several places and cargo rejects any project-level
-# override that touches the same source names. List every file under
-# /usr/share/cargo so we can see what is actually there, then remove any
-# config file that mentions vendored-sources or replace-with.
-say "cargo config files:"
-find /usr/share/cargo /etc/cargo -type f 2>/dev/null | while read f; do
-  say "  $f ($(stat -c%s "$f" 2>/dev/null) bytes)"
-  if grep -ql 'vendored-sources\|replace-with' "$f" 2>/dev/null; then
-    rm -f "$f" && say "  -> removed (vendored cargo source)"
-  fi
-done
-mkdir -p /usr/share/cargo/registry
-
 # Pacman hooks are written for real machines: they load kernel modules,
 # restart daemons, rebuild the initramfs and refresh caches. In a container
 # none of that works -- the system was not booted with systemd, there is no
