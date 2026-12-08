@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-aurora
 pkgver=1.0.ra9fc19b2
-pkgrel=3
+pkgrel=4
 pkgdesc="The Lingmo Aurora Wayland compositor, with window management, the desktop shell, the lock screen and Xwayland in one ..."
 arch=('x86_64')
 url="https://github.com/LingmoOS/aurora"
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=(  'lingmo-sdk'
   'lingmo-framework'
   'seatd'
-  'linux-pam'
+  'pam'
   'fontconfig'
   'freetype2'
   'harfbuzz'
