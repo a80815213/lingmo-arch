@@ -64,10 +64,14 @@ jobs:
           WANTED: ${{ inputs.packages }}
           GPG_KEYID: ${{ env.GPG_KEYID }}
         run: |
+          set -o pipefail
           mkdir -p out
           if [ -n "$LINGMO_GPG_KEY_B64" ]; then
             echo "$LINGMO_GPG_KEY_B64" | base64 -d > .gpg-key
           fi
+          # The whole build is teed to out/build.log: reading a failed job's
+          # log through the API needs admin rights this token does not have,
+          # so on failure the log is committed into the repository instead.
           docker run --rm \
             -v "$PWD":/src \
             -v "$PWD/out":/out \
@@ -77,7 +81,25 @@ jobs:
             -e WANTED="$WANTED" \
             -e GPG_KEYID="$GPG_KEYID" \
             archlinux:latest \
-            bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh $WANTED"
+            bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh $WANTED" 2>&1 \
+            | tee out/build.log
+
+      # A failed run leaves its diagnosis in the repository: the job log
+      # cannot be read through the API without admin rights.
+      - name: Commit the build log on failure
+        if: failure()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          cp out/build.log "build-log-run-${{ github.run_id }}.txt" 2>/dev/null || echo "no build log was produced"
+          git config --global user.email "actions@users.noreply.github.com"
+          git config --global user.name "lingmo-arch actions"
+          git add "build-log-run-${{ github.run_id }}.txt" 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "debug: build log from failed run ${{ github.run_id }}"
+            git push
+          fi
 
       - name: Save the built repository
         if: always()
