@@ -1,0 +1,39 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-wine
+pkgver=1.0.r818561b7
+pkgrel=1
+pkgdesc="Native Windows application and Wine environment manager for Lingmo OS"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-wine"
+license=('GPL-3.0-or-later')
+depends=(
+  'python'
+  'wine'
+  'xorg-xwayland'
+  'xdg-utils'
+  'xdg-desktop-portal-lingmo'
+)
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'gettext'
+  'dbus'
+  'python'
+)
+source=("git+https://github.com/LingmoOS/lingmo-wine.git#commit=818561b792b710c4840b3251726f9f911a1c69df")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-wine"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-wine"
+  DESTDIR="$pkgdir" cmake --install build
+}

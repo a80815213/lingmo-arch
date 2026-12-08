@@ -1,0 +1,54 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-installer
+pkgver=1.0.r520f7d2d
+pkgrel=1
+pkgdesc="lingmo-installer"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-installer"
+license=('GPL-3.0-or-later')
+depends=('os-prober')
+makedepends=(
+  'cmake'
+  'cryptsetup'
+  'extra-cmake-modules'
+  'gettext'
+  'kf6-config'
+  'kf6-coreaddons'
+  'kf6-crash'
+  'kf6-i18n'
+  'kf6-iconthemes'
+  'kf6-kio'
+  'kf6-parts'
+  'kf6-service'
+  'kf6-solid'
+  'kpmcore'
+  'parted'
+  'polkit-qt6'
+  'libpwquality'
+  'boost'
+  'qt6-svg'
+  'yaml-cpp'
+  'os-prober'
+  'pkgconf'
+  'polkit'
+  'python'
+  'qt6-declarative'
+  'qt6-base'
+)
+source=("git+https://github.com/LingmoOS/lingmo-installer.git#commit=520f7d2de6566d1a64c3c88d15c4c4c637ea1c67")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-installer"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-installer"
+  DESTDIR="$pkgdir" cmake --install build
+}

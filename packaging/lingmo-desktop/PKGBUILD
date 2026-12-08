@@ -1,0 +1,45 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+# The metapackage: installing it installs the desktop. Every component is a
+# separate package, so a user who only wants the file manager can install
+# that one instead.
+pkgname=lingmo-desktop
+pkgver=1.0
+pkgrel=1
+pkgdesc="Lingmo desktop environment for Arch Linux (metapackage)"
+arch=('any')
+url="https://github.com/a80815213/lingmo-arch"
+license=('GPL-3.0-or-later')
+depends=(
+  # core stack
+  'cadence' 'lingmo-graphics' 'lingmo-sdk' 'lingmo-framework'
+  'lingmo-qt-plugins' 'lingmo-core' 'lingmo-aurora' 'lingmo-dm'
+  # themes and boot
+  'lingmo-cursor-themes' 'lingmo-systemicons' 'lingmo-icon-theme'
+  'lingmo-wallpapers' 'lingmo-plymouth' 'lingmo-grub-config'
+  # applications
+  'lingmo-filemanager' 'lingmo-terminal' 'lingmo-settings'
+  'lingmo-system-monitor' 'lingmo-text-editor' 'lingmo-video-player'
+  'lingmo-calendar' 'lingmo-calculator' 'lingmo-clock' 'lingmo-photos'
+  'lingmo-search' 'lingmo-archive-manager' 'lingmo-reminders'
+  'lingmo-image-viewer' 'lingmo-image-writer' 'lingmo-disk-manager'
+  'lingmo-font-viewer' 'lingmo-music-player' 'lingmo-package-installer'
+  'lingmo-wine' 'lingmo-appstore' 'lingmo-initial-setup' 'lingmo-installer'
+  # integration
+  'xdg-desktop-portal-lingmo' 'lingmo-computer-use'
+)
+optdepends=(
+  'noto-fonts: Latin and symbol coverage'
+  'noto-fonts-cjk: Chinese, Japanese and Korean text'
+  'noto-fonts-emoji: colour emoji'
+  'xdg-user-dirs: translated folder names in the home directory'
+  'networkmanager: network applet backend'
+  'bluez: Bluetooth applet backend'
+)
+# Nothing here is architecture-specific: it is a dependency list. No sources,
+# no build step; the package exists only to pull the components in.
+source=()
+sha256sums=()
+
+package() {
+  :
+}

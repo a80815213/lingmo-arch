@@ -1,0 +1,53 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-core
+pkgver=1.0.r5510977a
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo-core"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-core"
+license=('GPL-3.0-or-later')
+depends=(
+  'accountsservice'
+  'polkit'
+  'gsettings-desktop-schemas'
+  'lingmo-sdk'
+  'lingmo-framework'
+  'curl'
+  'pipewire'
+  'sound-theme-freedesktop'
+  'xdg-utils'
+)
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'lingmo-framework'
+  'pkgconf'
+  'qt6-base'
+  'wayland'
+  'wayland-protocols'
+  'ffmpeg'
+  'libva'
+  'libdrm'
+  'mesa'
+  'systemd-libs'
+  'fontconfig'
+  'icu'
+  'libpipewire'
+)
+source=("git+https://github.com/LingmoOS/lingmo-core.git#commit=5510977abc08212ec96f7a6867f8100cddb1fa03")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-core"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-core"
+  DESTDIR="$pkgdir" cmake --install build
+}

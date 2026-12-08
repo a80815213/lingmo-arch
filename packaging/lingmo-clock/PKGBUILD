@@ -1,0 +1,37 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-clock
+pkgver=1.0.r53768ea5
+pkgrel=1
+pkgdesc="Clock application for Lingmo OS"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-clock"
+license=('GPL-3.0-or-later')
+depends=(
+  'lingmo-sdk'
+  'libpulse'
+)
+makedepends=(
+  'cmake'
+  'dbus'
+  'gettext'
+  'gtest'
+  'sqlite'
+  'lingmo-sdk'
+)
+source=("git+https://github.com/LingmoOS/lingmo-clock.git#commit=53768ea56e50142a8ab46031045922e3902ff96a")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-clock"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-clock"
+  DESTDIR="$pkgdir" cmake --install build
+}

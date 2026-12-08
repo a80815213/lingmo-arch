@@ -1,0 +1,13 @@
+pkgbase = lingmo-arch-repo
+	pkgdesc = Configure the lingmo-arch pacman repository (signing key and repo entry)
+	pkgver = 1
+	pkgrel = 1
+	url = https://github.com/a80815213/lingmo-arch
+	arch = any
+	license = MIT
+	depends = pacman
+	install = lingmo-arch-repo.install
+	source = lingmo-key.gpg::https://a80815213.github.io/lingmo-arch/lingmo-key.asc
+	sha256sums = 9ed9be3e55a5e5765175891196ad63a6d05218113189763dec4c648b10cf19dc
+
+pkgname = lingmo-arch-repo

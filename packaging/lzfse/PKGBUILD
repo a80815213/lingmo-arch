@@ -1,0 +1,28 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+# lzfse is not in the Arch repositories and lingmo-filemanager links it, so
+# this repository carries it. It is a small, dependency-free library.
+pkgname=lzfse
+pkgver=1.0
+pkgrel=1
+pkgdesc="Apple LZFSE compression library and command line tool"
+arch=('x86_64')
+url="https://github.com/lzfse/lzfse"
+license=('BSD-3-Clause')
+depends=()
+makedepends=('cmake' 'git' 'ninja')
+source=("git+https://github.com/lzfse/lzfse.git#tag=lzfse-1.0")
+sha256sums=('SKIP')
+
+build() {
+  cd lzfse
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_BUILD_TYPE=Release
+  cmake --build build
+}
+
+package() {
+  cd lzfse
+  DESTDIR="$pkgdir" cmake --install build
+}

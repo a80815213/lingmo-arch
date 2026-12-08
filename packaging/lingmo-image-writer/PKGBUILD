@@ -1,0 +1,36 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-image-writer
+pkgver=1.0.r0d0d13b1
+pkgrel=1
+pkgdesc="Native Lingmo image writer for bootable media (dd + UDisks2)"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-image-writer"
+license=('GPL-3.0-or-later')
+depends=(
+  'lingmo-sdk'
+  'lingmo-framework'
+  'coreutils'
+)
+makedepends=(
+  'cmake'
+  'gettext'
+  'lingmo-sdk'
+  'lingmo-framework'
+)
+source=("git+https://github.com/LingmoOS/lingmo-image-writer.git#commit=0d0d13b1dc48c3bbacd526fb6474f8c21d0a1a3a")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-image-writer"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-image-writer"
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,27 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-cursor-themes
+pkgver=1.0.r40d4de69
+pkgrel=1
+pkgdesc="Lingmo OS Cursor Themes"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-cursor-themes"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=('cmake')
+source=("git+https://github.com/LingmoOS/lingmo-cursor-themes.git#commit=40d4de6964c62f52589e30852b6826f8da442e98")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-cursor-themes"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-cursor-themes"
+  DESTDIR="$pkgdir" cmake --install build
+}

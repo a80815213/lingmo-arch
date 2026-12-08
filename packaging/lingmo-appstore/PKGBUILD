@@ -1,0 +1,36 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-appstore
+pkgver=1.0.r294e3f30
+pkgrel=1
+pkgdesc="lingmo-appstore"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-appstore"
+license=('GPL-3.0-or-later')
+depends=(
+  'curl'
+  'lingmo-sdk'
+  'polkit'
+)
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'pkgconf'
+  'zlib'
+)
+source=("git+https://github.com/LingmoOS/lingmo-appstore.git#commit=294e3f309ccac2a5479f33ebb063abec15dcda5d")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-appstore"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-appstore"
+  DESTDIR="$pkgdir" cmake --install build
+}

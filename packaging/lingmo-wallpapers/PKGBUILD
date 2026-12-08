@@ -1,0 +1,30 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-wallpapers
+pkgver=1.0.r8d4de2c8
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo_wallpapers"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-wallpapers"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'cmake'
+  'extra-cmake-modules'
+)
+source=("git+https://github.com/LingmoOS/lingmo-wallpapers.git#commit=8d4de2c86631a1dcd7975e7ef9a501705c04977b")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-wallpapers"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-wallpapers"
+  DESTDIR="$pkgdir" cmake --install build
+}

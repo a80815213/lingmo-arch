@@ -1,0 +1,35 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-disk-manager
+pkgver=1.0.r5795d5e2
+pkgrel=1
+pkgdesc="Native Lingmo disk manager (UDisks2)"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-disk-manager"
+license=('GPL-3.0-or-later')
+depends=(
+  'lingmo-sdk'
+  'lingmo-framework'
+)
+makedepends=(
+  'cmake'
+  'gettext'
+  'lingmo-sdk'
+  'lingmo-framework'
+)
+source=("git+https://github.com/LingmoOS/lingmo-disk-manager.git#commit=5795d5e273b2d07a400afb09a57f9a064b9ad1df")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-disk-manager"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-disk-manager"
+  DESTDIR="$pkgdir" cmake --install build
+}

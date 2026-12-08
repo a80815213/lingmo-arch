@@ -1,0 +1,33 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-archive-manager
+pkgver=1.0.r8a326a3a
+pkgrel=1
+pkgdesc="Lingmo OS archive manager"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-archive-manager"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'cmake'
+  'gettext'
+  'libarchive'
+  'lingmo-sdk'
+  'pkgconf'
+)
+source=("git+https://github.com/LingmoOS/lingmo-archive-manager.git#commit=8a326a3a267e342d25b377d6eb6c55a0e8b20e3b")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-archive-manager"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-archive-manager"
+  DESTDIR="$pkgdir" cmake --install build
+}

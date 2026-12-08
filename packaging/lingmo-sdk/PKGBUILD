@@ -1,0 +1,58 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-sdk
+pkgver=1.0.rfb667a11
+pkgrel=1
+pkgdesc="Lingmo Desktop — SDK"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-sdk"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'cmake'
+  'clang'
+  'ninja'
+  'python'
+  'pkgconf'
+  'wayland'
+  'wayland-protocols'
+  'libglvnd'
+  'libxkbcommon'
+  'systemd-libs'
+  'fontconfig'
+  'freetype2'
+  'harfbuzz'
+  'icu'
+  'libpng'
+  'libjpeg-turbo'
+  'zlib'
+  'expat'
+  'libwebp'
+  'libtiff'
+  'libheif'
+  'libjxl'
+  'lingmo-graphics'
+)
+source=("git+https://github.com/LingmoOS/lingmo-sdk.git#commit=fb667a11d966f6286374f69e7001e90557d7092a")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "lingmo-sdk"
+  # Skia is not vendored: the script clones the pinned revision from
+  # skia.googlesource.com and fetches the GN binary its build needs.
+  scripts/fetch-skia.sh
+}
+
+build() {
+  cd "lingmo-sdk"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-sdk"
+  DESTDIR="$pkgdir" cmake --install build
+}

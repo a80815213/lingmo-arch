@@ -1,0 +1,33 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-video-player
+pkgver=1.0.r0306ea33
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo_video_player"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo_video_player"
+license=('GPL-3.0-or-later')
+depends=('lingmo-sdk')
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'icu'
+  'mpv'
+  'pkgconf'
+)
+source=("git+https://github.com/LingmoOS/lingmo_video_player.git#commit=0306ea335323d3e6aa3b4781d8d32ec562531af1")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo_video_player"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo_video_player"
+  DESTDIR="$pkgdir" cmake --install build
+}

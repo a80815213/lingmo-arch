@@ -1,0 +1,51 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-aurora
+pkgver=1.0.ra9fc19b2
+pkgrel=1
+pkgdesc="The Lingmo Aurora Wayland compositor, with window management, the desktop shell, the lock screen and Xwayland in one ..."
+arch=('x86_64')
+url="https://github.com/LingmoOS/aurora"
+license=('GPL-3.0-or-later')
+depends=(
+  'lingmo-sdk'
+  'lingmo-framework'
+)
+makedepends=(
+  'cmake'
+  'pkgconf'
+  'lingmo-sdk'
+  'lingmo-framework'
+  'wayland'
+  'wayland-protocols'
+  'seatd'
+  'libdrm'
+  'mesa'
+  'libglvnd'
+  'libxkbcommon'
+  'libinput'
+  'systemd-libs'
+  'pam'
+  'libpipewire'
+  'harfbuzz'
+  'freetype2'
+  'fontconfig'
+  'icu'
+  'libxcb'
+)
+source=("git+https://github.com/LingmoOS/aurora.git#commit=a9fc19b275348c59c1f7f222cb1f13fab2a2aafb")
+sha256sums=('SKIP')
+
+build() {
+  cd "aurora"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "aurora"
+  DESTDIR="$pkgdir" cmake --install build
+}

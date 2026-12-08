@@ -1,0 +1,35 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-initial-setup
+pkgver=1.0.r9966f231
+pkgrel=1
+pkgdesc="lingmo-initial-setup"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-initial-setup"
+license=('GPL-3.0-or-later')
+depends=(
+  'lingmo-framework'
+  'lingmo-core'
+  'lingmo-aurora'
+)
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'lingmo-framework'
+)
+source=("git+https://github.com/LingmoOS/lingmo-initial-setup.git#commit=9966f231557a8a5e1c1b69bafc5acd7282686ef8")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-initial-setup"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-initial-setup"
+  DESTDIR="$pkgdir" cmake --install build
+}

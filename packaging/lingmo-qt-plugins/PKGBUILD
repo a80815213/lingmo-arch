@@ -1,0 +1,46 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-qt-plugins
+pkgver=1.0.r75654292
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo_qt_plugins"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo_qt_plugins"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'cmake'
+  'extra-cmake-modules'
+  'dbus'
+  'libheif'
+  'libjxl'
+  'librsvg'
+  'wayland'
+  'wayland-protocols'
+  'pkgconf'
+  'qt6-base'
+  'qt6-declarative'
+  'kf6-colorscheme'
+  'kf6-config'
+  'kf6-coreaddons'
+  'kf6-guiaddons'
+  'kf6-i18n'
+  'kf6-iconthemes'
+  'kf6-windowsystem'
+)
+source=("git+https://github.com/LingmoOS/lingmo_qt_plugins.git#commit=75654292ae4280914f521c4678c1271f6d7a7335")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo_qt_plugins"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo_qt_plugins"
+  DESTDIR="$pkgdir" cmake --install build
+}

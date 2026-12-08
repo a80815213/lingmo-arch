@@ -1,0 +1,11 @@
+*.sh text eol=lf
+PKGBUILD text eol=lf
+*.install text eol=lf
+*.conf text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.patch text eol=lf
+# OpenPGP armour is byte-exact input to sha256sums in the AUR package: a
+# CRLF rewrite on checkout would change the hash and break every user's
+# makepkg. Keep it as stored.
+*.asc binary

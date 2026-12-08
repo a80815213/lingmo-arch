@@ -1,0 +1,20 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-plymouth
+pkgver=1.0.rcb80a57d
+pkgrel=1
+pkgdesc="Lingmo OS boot background"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-plymouth-theme"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=()
+source=("git+https://github.com/LingmoOS/lingmo-plymouth-theme.git#commit=cb80a57d15545338c4635f4c3b3c03ed693e99f2")
+sha256sums=('SKIP')
+
+package() {
+  cd "lingmo-plymouth-theme"
+  install -d "$pkgdir/usr/share/plymouth/themes"
+  for theme in lingmo-plymouth lingmo-text; do
+    [[ -d $theme ]] && cp -a "$theme" "$pkgdir/usr/share/plymouth/themes/"
+  done
+}

@@ -1,0 +1,71 @@
+# Runs as root inside a pacman transaction. It must never call pacman here:
+# the database is locked until the transaction that installed this package
+# finishes, so a nested pacman would wait on its own lock forever.
+
+_key_id='AB61722761CB158D6EA2B979C44206C1C1D0386D'
+_key_file='/usr/share/lingmo-arch/lingmo-key.asc'
+_repo_name='lingmo-arch'
+_repo_url='https://a80815213.github.io/lingmo-arch'
+
+_trust_key() {
+    [[ -f $_key_file ]] || return 1
+    # Both steps run every time. Checking "is the key present" is not enough:
+    # a key that was imported by hand but never locally signed is present and
+    # still untrusted, and skipping the signature would then leave every
+    # transaction failing with "signature is unknown trust". Both commands are
+    # idempotent, so repeating them costs milliseconds.
+    #
+    # No --noconfirm: pacman-key has no such option, and does not need one —
+    # its --lsign-key runs gpg with --batch, which never prompts.
+    pacman-key --add "$_key_file" &>/dev/null || return 1
+    pacman-key --lsign-key "$_key_id" &>/dev/null || return 1
+}
+
+_add_repo() {
+    local sig="${1:-Required DatabaseOptional}"
+    grep -qxF "[$_repo_name]" /etc/pacman.conf && return 0
+    # One backup, taken the first time only.
+    [[ -f /etc/pacman.conf.lingmo-arch.bak ]] || \
+        cp -a /etc/pacman.conf /etc/pacman.conf.lingmo-arch.bak
+    printf '\n[%s]\nSigLevel = %s\nServer = %s\n' \
+        "$_repo_name" "$sig" "$_repo_url" >> /etc/pacman.conf
+}
+
+_notice() {
+    cat <<'EOF'
+
+  The lingmo-arch repository is configured and its signing key is imported.
+  Install the desktop with:
+
+      sudo pacman -Syy && sudo pacman -S lingmo-desktop
+
+  The packages are prebuilt: nothing is compiled, the download is about
+  400 MB. lingmo-dm (the login screen) is installed but not enabled, so your
+  current display manager keeps working — Lingmo appears as an extra session
+  in its menu.
+
+  To drop the repository later, delete the [lingmo-arch] section from
+  /etc/pacman.conf and run:
+      sudo pacman-key --delete AB61722761CB158D6EA2B979C44206C1C1D0386D
+
+EOF
+}
+
+post_install() {
+    # A missing or untrusted key would make every later `pacman -S` fail with
+    # "signature is unknown trust". Falling back to SigLevel = Never keeps the
+    # repository usable instead of leaving the user stuck; the same fallback
+    # exists in install.sh, so both paths behave alike.
+    local sig='Required DatabaseOptional'
+    if ! _trust_key; then
+        sig='Never'
+        echo "warning: could not import the signing key; using SigLevel = Never" >&2
+    fi
+    _add_repo "$sig"
+    _notice
+}
+
+post_upgrade() {
+    _trust_key || true
+    _add_repo
+}

@@ -1,0 +1,171 @@
+name: build packages
+
+# Builds the Lingmo packages in an Arch Linux container, caches the resulting
+# pacman repository between runs, and publishes it to GitHub Pages.
+#
+# Nothing here runs on push: a full run compiles Skia from source and takes
+# about an hour, which is not something every commit should cost.
+# Trigger it by hand with `gh workflow run`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Space separated package names; empty builds everything"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-packages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+
+    env:
+      LINGMO_GPG_KEY_B64: "LS0tLS1CRUdJTiBQR1AgUFJJVkFURSBLRVkgQkxPQ0stLS0tLQoKbFFWWUJHc1hsOGtCREFEQ1NqOUFKZm55eHBmamtsWFBqbkY0Z2dyTGorS3RBKytBWDNKZWN2QUNTL3Bwdlh5Uwo5aVVROCtqcmVocTZaYy9vRzFwQ1M4WmdwV1NQSFQzM2hZVGgyaWxaN1k5NHVsaFFrRU9tSFNRQnFFOVBIb3RwCkxzeFgyNHRUdXRhY3M4RCtsLzhBMENIekQ2U1lES3ZLenBvMVlZRS9hSVdOR3N4djdSUStHcDV5RjFRUmZ3QlAKSjd6Y0lvT05hd0c4V0cyYkttRkl5ZE8va2FJV1oxaSsrZU5UdGsvbnRrMCthVXk3WTJoK1JIdkJlZzZTdHIzaAphbXVQODVJOFZHWDZ6VHFwYnprbE1EQWF3R0pLWTlwaTF1WmQvQmdtK0trbURlalhlV1pQQ0NUYWtzNmt4MDkvCjc1dFpxVmQ5ZkwvU284OEZ1NENDQXlKd25VVGRKTU54ZU5kSVA2U3RYajhiUllab1J4QXdPRzlJRlIzNDRoN2QKS2M2am83L1pMLzQzZG44V2VkQnFVU0ZUciswQ3Z0SEdDdlF6ZnJZa0ZFYk8rVzAwRk93NkRHQTVRT01sZ3luUQpBQVVPY0lLaVVWNFRKbVZicjdXcS9TdUxBR2FIQXZmYkFxWjdEY1dTam9JMlRzU0o2eCtSd3pEU04xOEF4RHFCCkE1bktDdU8xaEgxQVA2VUFFUUVBQVFBTCt3V2FkZnBVdmc1Z2dhMkZPczFVSVE4TVlFZUczRThJZjdsSitwMGgKVW5vYzRYTVIyZ3huWmU3ZWlGM2NtNDlVMmlzUW42OUd5c2o0TENqR2UyeTdZSkVFOGpZb3BSa2lqM3ppaDNLSgpUZ1BXbjFPN2h1SmZNNlliQllqQ0tRSER3Y3QxN0NoUldGNGNUVWpVSUxseThQQTJMdnlVRWRPUTRNc2ZsR0VzCjhsdDlab3hrb1B1TjFpTkJLWkdFREtNUTJ3UmpnR2xlVE1NdVZGdXlEWWl0U0JqUjNlMTlKbUhCdHJGUWJ1L0MKN0JES3RucXU4Rlg4MnFKTTQ0a1pTbTV5TUNidzF2aDZwT2tuK2dSK2VTRHZpRzRhd0J6anpIK1oxVmkwVVMxOQpJRTdNSm9RT1I3UXArY2hFS0VuazBDZmR6TzFTcm0xVmhkL3ZUYUNSZHY5WGxCdnVCemoxMTlhdklRSVp3bUUxCnBIVGFTVVBSSVlwMjYyelFMZmpRMmVkNVAwbEkyU25FYUxCcVVXREpqZkpNY0VwUEwwN1QwTUxRZ052bEVzT2oKeThhZjZEbGl5b2pMek1iTFJ3M1NLYWdpN1RYM0VIRzNmc0NkQVdETldsV0FUNGQrUlNEVittMm9jVHRBU2dFeApNYy9CaVJ4cmo5bjhMbnlOR09SdzZSZkVvUVlBMHh2Y2dReVpjUEJJb0I4SHNRbXlJMTlBQWFMM2NZOE9lOUh1ClJ0NGFPNlRtWDNRdDdiZ0V2a0JncHFKa3Mwd0FhSDA1d1lzR0RldU1DY3dHeTZqaEJIWlJ2QWVRdktlQ0tEVFoKUmdlempkRTJ5b1FXUDJWWmVNZXJrVW9oWVRkYmdnT0xnbUpIREt2MWUwdkdFK3Znbis1aGI5TFVZakcvN3Nycwo4ZitkSStRalVnMm9XVXg5Y2VnOE5TcTJhNnN0MVJ2TGhtWWFjY1hVNm52NTNSU2h1Nk5VYjMzcklkaGhzdjFCClhSd0tieUdsMlRnbmxTdHQ2R3ZWL0F5Q1Fvd1JCZ0RybXRIZ3NZR3lYK08vMkpueFlpNlRjRVNQNmJVWFZsSjIKb0M4N0VDRzgxemdJTnE0ZEs2TFJmS0wzWDFxVlhDdFNUVC9oLzN3S2NWMWtaS1dmSEhkdmE4UklXZi9tLzY5dQpvSTNEeWhZRHArSm1Tc2VKWnZhTkgyVnMxSGdYWXpaNFNRWmV1OFVGN3pSWGxGK2ZVdkJlVDZlYlc2OExnb3p3CjFoUFRpTFFTMkdwU2NxaWZNYWhWejNpRFkyNVZ4V1J6LzVxUE4vMkRMWHgzdzVXU2FNNkFuK3pnWXJOR0wvaVAKQlJvMWt2UjRPSmMwZkUvdWlRWEtXcjU0eTJHaDNsVUYvMENPcUhwenB3N0I3NTBXYzJ5QmlPcUJaUkorenN1SQpscWl6M1dQRlV3cFMxSzdPYzQ3OTlyQ01kTDJBNUJkS0xGaDFFWnVXd0g5U0FDMVR4MldwVTgzM3JZUFdtYXdWCk1wcmNndWh0L21zTUlVTDczbUVIcitaR2RXcmthL25BdEFDYUR3d0JsdkRTSThQZ05oOFJqaVA1Y08zelo3YWUKL0pTNnhraXFBdU1KenRrUjBJNjJTVm1RWE1HOGFYc0ZIaVc0aEhmVDUxdG5sQVVJVGZQODhDbDJZVXlGUXZhQgpsMXhNV1o4cFVLYTMvU2F0V2tlb2pHNTlvZk9paGYxaFJ1V2p0REpNYVc1bmJXOGdRWEpqYUNBOGJHbHVaMjF2CkxXRnlZMmhBZFhObGNuTXVibTl5WlhCc2VTNW5hWFJvZFdJdVkyOXRQb2tCemdRVEFRb0FPQlloQkt0aGNpZGgKeXhXTmJxSzVlY1JDQnNIQjBEaHRCUUpyRjVmSkFoc0RCUXNKQ0FjQ0JoVUtDUWdMQWdRV0FnTUJBaDRCQWhlQQpBQW9KRU1SQ0JzSEIwRGh0RTRJTC8zbHV5cmdON3lYU0wyZ2FxODlnU09qQm80UVU5SnM3NmpXZk1LYWloeWROCjQrOFcwS2ZxRkZCYitmUGZXaFJ5MWVIRnh4c3Jvc0NDc0FzMDYyNVQ1QWZhWXVJd29BdnQ1enBzejRTbGpUckwKbWpYT1VHQ1RvR2ZjeWVSR1pVSTRadmI2Um42d3huTnZlVVdvL1F2dUhQVExQT3JCWHhxRlV5NXJUZzlYZGljUApvTTEwUHR4RnNJaW1xalhDSHFxRTFCcVVhUkxSUDAwaXpZTVIrcFhLTkRHZ3lrSE12aWtvUElkZTZhUTRUcUY0ClZWMnc1djl6cnE0dUJibXFmamE2bm5FakRyL1Y2NEo1Tnhjd2lzS0o4ZE5LdnVsMDY3NDQwZmV6R0t4Y3dHd0oKQ0pQUmIxeUVnbEl6UVJ2OFlrNXhjcVBndnBkcjZuc0ZsQ1k0NndROFhpdE5RWE92ZW1QNHRCSkJMVm1tRHEzUQpzeHdaL2t1eUdHMFM3RXZFQmg1bWNLbnpRMUxlRk5OcUhLVEx1cDd3b3g5Y3Z6UUl0OTdCWFkxWGVPb0g5YVFtCmhYWU1OUkNVV2VaUS9Sb0dNbFlMV1RpcmVmb2hlN2ltd0ZYUGJNZWlaOW90Y1JtM2ZqVTZxcjd4cmVmSGRFMkQKd29wK3M2K2lOWlZUQm9yVDFZNzZiUT09Cj1wMWlPCi0tLS0tRU5EIFBHUCBQUklWQVRFIEtFWSBCTE9DSy0tLS0tCg=="
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The built repository is cached between runs: a full run compiles Skia,
+      # and re-running after fixing one package should not pay for that again.
+      - name: Restore the built repository
+        uses: actions/cache/restore@v4
+        with:
+          path: out/repo
+          key: lingmo-repo-${{ github.run_id }}
+          restore-keys: |
+            lingmo-repo
+
+      - name: Set up GPG signing
+        env:
+          GNUPGHOME: /tmp/gnupg
+        run: |
+          mkdir -p "$GNUPGHOME"
+          chmod 700 "$GNUPGHOME"
+          export GNUPGHOME
+          echo "$LINGMO_GPG_KEY_B64" | base64 -d | gpg --batch --import
+          KEYID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/{print $5; exit}')
+          echo "GPG_KEYID=$KEYID" >> "$GITHUB_ENV"
+          echo "GPG setup done, key: $KEYID"
+
+      - name: Build in an Arch Linux container
+        env:
+          WANTED: ${{ inputs.packages }}
+          GPG_KEYID: ${{ env.GPG_KEYID }}
+        run: |
+          mkdir -p out
+          if [ -n "$LINGMO_GPG_KEY_B64" ]; then
+            echo "$LINGMO_GPG_KEY_B64" | base64 -d > .gpg-key
+          fi
+          docker run --rm \
+            -v "$PWD":/src \
+            -v "$PWD/out":/out \
+            -w /src \
+            -e SRC=/src \
+            -e OUT=/out \
+            -e WANTED="$WANTED" \
+            -e GPG_KEYID="$GPG_KEYID" \
+            archlinux:latest \
+            bash -c "pacman -Sy --noconfirm --needed archlinux-keyring >/dev/null && bash /src/ci/build-packages.sh $WANTED"
+
+      - name: Save the built repository
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: out/repo
+          key: lingmo-repo-${{ github.run_id }}
+
+      - name: Show what was built
+        if: always()
+        run: |
+          echo "artifacts:"
+          ls -la out/repo 2>/dev/null || echo "  none"
+
+      - name: Upload the repository
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lingmo-repo
+          path: out/repo
+          retention-days: 30
+          if-no-files-found: error
+
+      # pacman resolves the database as <section>.db inside the server URL, and
+      # the build produces lingmo-local.db. Expose the same files under the
+      # name the README documents, and write an index.html.
+      - name: Prepare Pages index and repository aliases
+        if: success()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" out/repo
+          cd out/repo
+          for ext in db db.tar.zst files files.tar.zst; do
+            if [ -f "lingmo-local.$ext" ]; then
+              cp -f "lingmo-local.$ext" "lingmo-arch.$ext"
+            fi
+          done
+          ls -la lingmo-arch.* 2>/dev/null || true
+          cp -f "$GITHUB_WORKSPACE/install.sh" install.sh
+          chmod +x install.sh
+          cp -f "$GITHUB_WORKSPACE/ci/lingmo-key.asc" lingmo-key.asc
+          ls -la install.sh lingmo-key.asc
+          cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <meta charset="utf-8">
+          <title>lingmo-arch — Lingmo 桌面一键安装</title>
+          <style>
+            body{font:16px/1.7 system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1.2rem;color:#1c1c1e}
+            code{background:#f2f2f7;padding:.15em .4em;border-radius:4px;font-size:.92em}
+            pre{background:#f2f2f7;padding:1rem;border-radius:8px;overflow-x:auto}
+            pre code{background:none;padding:0}
+            h1{font-size:1.6rem;margin-bottom:.3rem}
+            .sub{color:#6e6e73;margin-top:0}
+            .cmd{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:1rem 1.2rem;
+                 font-size:.95em;overflow-x:auto;margin:1rem 0}
+            .cmd code{background:none;color:#e2e8f0;padding:0}
+          </style>
+          <h1>lingmo-arch</h1>
+          <p class="sub">Lingmo 桌面环境的 Arch Linux pacman 仓库</p>
+
+          <h2>一键安装</h2>
+          <p>在 <strong>Arch Linux</strong>（或 CachyOS、Manjaro、Garuda 等衍生版）上执行：</p>
+          <div class="cmd"><code>curl -fsSL https://a80815213.github.io/lingmo-arch/install.sh | sudo bash</code></div>
+          <p>脚本自动：添加仓库 → 导入签名公钥 → 刷新数据库 → 安装
+          <code>lingmo-desktop</code> → 启用 seatd。可重复运行，不会重复添加。</p>
+
+          <h2>手动安装</h2>
+          <pre><code>[lingmo-arch]
+          SigLevel = Required DatabaseOptional
+          Server = https://a80815213.github.io/lingmo-arch</code></pre>
+          <pre><code>sudo pacman -Syy
+          sudo pacman -S lingmo-desktop</code></pre>
+
+          <h2>签名</h2>
+          <p>公钥不在 keyserver 上，下载本目录下的 <code>lingmo-key.asc</code> 本地导入：</p>
+          <pre><code>curl -O https://a80815213.github.io/lingmo-arch/lingmo-key.asc
+          sudo pacman-key --add lingmo-key.asc
+          sudo pacman-key --lsign-key AB61722761CB158D6EA2B979C44206C1C1D0386D</code></pre>
+
+          <p>源码与文档：<a href="https://github.com/a80815213/lingmo-arch">github.com/a80815213/lingmo-arch</a></p>
+          </html>
+          HTML
+          touch .nojekyll
+
+      - name: Publish to GitHub Pages
+        if: success()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: out/repo

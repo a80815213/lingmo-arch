@@ -1,0 +1,32 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-dm
+pkgver=1.0.rad347792
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo-dm"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-dm"
+license=('GPL-3.0-or-later')
+depends=('lingmo-aurora')
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'pam'
+  'systemd-libs'
+)
+source=("git+https://github.com/LingmoOS/lingmo-dm.git#commit=ad347792c81cea499946d16d9a20a9895c01ad7f")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-dm"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-dm"
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,33 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-graphics
+pkgver=1.0.re91e2a48
+pkgrel=1
+pkgdesc="Independent CSS-style theming engine and reference widgets for LingmoOS"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-graphics"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'cmake'
+  'ninja'
+  'pkgconf'
+  'freetype2'
+  'libpng'
+)
+source=("git+https://github.com/LingmoOS/lingmo-graphics.git#commit=e91e2a4824ce90a87ecc1343915d28ea3eb239ff")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-graphics"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-graphics"
+  DESTDIR="$pkgdir" cmake --install build
+}

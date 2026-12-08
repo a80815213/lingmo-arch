@@ -1,0 +1,33 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-text-editor
+pkgver=1.0.re505e773
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo_text_editor"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo_text_editor"
+license=('GPL-3.0-or-later')
+depends=('lingmo-sdk')
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'icu'
+  'pcre2'
+  'pkgconf'
+)
+source=("git+https://github.com/LingmoOS/lingmo_text_editor.git#commit=e505e77316dcf0e706f7192c1d499362d1346b86")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo_text_editor"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo_text_editor"
+  DESTDIR="$pkgdir" cmake --install build
+}

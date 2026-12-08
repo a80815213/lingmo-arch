@@ -1,0 +1,31 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+#
+# A bootstrap package, not the desktop itself. It carries the repository's
+# signing key and, on install, writes the [lingmo-arch] section into
+# /etc/pacman.conf. After that `pacman -S lingmo-desktop` just works, with
+# no repository editing and no pacman-key commands from the user.
+#
+# Same shape as archlinuxcn-keyring and chaotic-keyring: one arch=any package
+# from the AUR, then everything else is an ordinary binary install. Building
+# the desktop from source would mean compiling Skia on the user's machine,
+# which is an hour of CPU for no reason when the packages already exist.
+pkgname=lingmo-arch-repo
+pkgver=1
+pkgrel=1
+pkgdesc="Configure the lingmo-arch pacman repository (signing key and repo entry)"
+arch=('any')
+url="https://github.com/a80815213/lingmo-arch"
+license=('MIT')
+depends=('pacman')
+install=lingmo-arch-repo.install
+# Fetched as .gpg on purpose: makepkg treats any source named *.asc or *.sig
+# as a detached signature and tries to verify the matching file with it. This
+# file *is* the public key, so that check would fail. gpg still reads the
+# armoured content whatever the extension.
+source=("lingmo-key.gpg::https://a80815213.github.io/lingmo-arch/lingmo-key.asc")
+sha256sums=('9ed9be3e55a5e5765175891196ad63a6d05218113189763dec4c648b10cf19dc')
+
+package() {
+  install -Dm644 "$srcdir/lingmo-key.gpg" \
+    "$pkgdir/usr/share/lingmo-arch/lingmo-key.asc"
+}

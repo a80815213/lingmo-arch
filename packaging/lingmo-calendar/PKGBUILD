@@ -1,0 +1,34 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-calendar
+pkgver=1.0.r4a7ff854
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo_calendar"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo_calendar"
+license=('GPL-3.0-or-later')
+depends=('lingmo-sdk')
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'curl'
+  'libical'
+  'icu'
+  'pkgconf'
+)
+source=("git+https://github.com/LingmoOS/lingmo_calendar.git#commit=4a7ff854628d1c9a438d1d8f5401a4fba078529b")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo_calendar"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo_calendar"
+  DESTDIR="$pkgdir" cmake --install build
+}

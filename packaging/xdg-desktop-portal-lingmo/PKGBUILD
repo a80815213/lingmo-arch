@@ -1,0 +1,40 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=xdg-desktop-portal-lingmo
+pkgver=1.0.rba745962
+pkgrel=1
+pkgdesc="Lingmo Desktop — xdg_desktop_portal_lingmo"
+arch=('x86_64')
+url="https://github.com/LingmoOS/xdg_desktop_portal_lingmo"
+license=('GPL-3.0-or-later')
+depends=(
+  'xdg-desktop-portal'
+  'lingmo-sdk'
+)
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'pkgconf'
+  'wayland'
+  'wayland-protocols'
+  'libdrm'
+  'mesa'
+  'libpipewire'
+  'systemd-libs'
+)
+source=("git+https://github.com/LingmoOS/xdg_desktop_portal_lingmo.git#commit=ba7459624682cc48aba5231bbfdfea14133423c5")
+sha256sums=('SKIP')
+
+build() {
+  cd "xdg_desktop_portal_lingmo"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "xdg_desktop_portal_lingmo"
+  DESTDIR="$pkgdir" cmake --install build
+}

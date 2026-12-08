@@ -1,0 +1,23 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-computer-use
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo_computer_use"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo_computer_use"
+license=('GPL-3.0-or-later')
+depends=('lingmo-compositor')
+makedepends=('rust')
+source=("git+https://github.com/LingmoOS/lingmo_computer_use.git#commit=fa62daac901eab17ccd14762ca962f846ccb506c")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo_computer_use"
+  cargo build --release
+}
+
+package() {
+  cd "lingmo_computer_use"
+  install -Dm755 "target/release/lingmo-computer-use" \
+    "$pkgdir/usr/bin/lingmo-computer-use"
+}

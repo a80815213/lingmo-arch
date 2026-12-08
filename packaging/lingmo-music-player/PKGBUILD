@@ -1,0 +1,35 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-music-player
+pkgver=1.0.r35cca982
+pkgrel=1
+pkgdesc="Native Lingmo music player (libmpv + MPRIS)"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-music-player"
+license=('GPL-3.0-or-later')
+depends=(
+  'lingmo-sdk'
+  'mpv-libs'
+)
+makedepends=(
+  'cmake'
+  'gettext'
+  'mpv'
+  'lingmo-sdk'
+)
+source=("git+https://github.com/LingmoOS/lingmo-music-player.git#commit=35cca9820a3b1f79986cb3bda7435299337d7a05")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-music-player"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-music-player"
+  DESTDIR="$pkgdir" cmake --install build
+}

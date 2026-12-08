@@ -1,0 +1,31 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-systemicons
+pkgver=1.0.r7a6738c0
+pkgrel=1
+pkgdesc="System default icon theme"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-systemicons"
+license=('GPL-3.0-or-later')
+depends=()
+makedepends=(
+  'python'
+  'cmake'
+  'gtk-update-icon-cache'
+)
+source=("git+https://github.com/LingmoOS/lingmo-systemicons.git#commit=7a6738c047e2bac0b9a158fdb56d10361711af65")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-systemicons"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-systemicons"
+  DESTDIR="$pkgdir" cmake --install build
+}

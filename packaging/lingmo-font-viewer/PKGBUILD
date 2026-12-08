@@ -1,0 +1,33 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-font-viewer
+pkgver=1.0.r558a2610
+pkgrel=1
+pkgdesc="Native Lingmo font viewer and installer (FreeType + fontconfig)"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-font-viewer"
+license=('GPL-3.0-or-later')
+depends=('lingmo-sdk')
+makedepends=(
+  'cmake'
+  'gettext'
+  'freetype2'
+  'fontconfig'
+  'lingmo-sdk'
+)
+source=("git+https://github.com/LingmoOS/lingmo-font-viewer.git#commit=558a2610ed33287dc47d918df67a90710b30eff1")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-font-viewer"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-font-viewer"
+  DESTDIR="$pkgdir" cmake --install build
+}

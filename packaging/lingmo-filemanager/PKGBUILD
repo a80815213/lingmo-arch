@@ -1,0 +1,51 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+pkgname=lingmo-filemanager
+pkgver=1.0.r1982b4a2
+pkgrel=1
+pkgdesc="Lingmo Desktop — lingmo_filemanager"
+arch=('x86_64')
+url="https://github.com/LingmoOS/lingmo-filemanager"
+license=('GPL-3.0-or-later')
+depends=(
+  'udisks2'
+  'fuse3'
+  'ca-certificates'
+  'lingmo-sdk'
+  'lingmo-framework'
+)
+makedepends=(
+  'cmake'
+  'lingmo-sdk'
+  'lingmo-framework'
+  'libarchive'
+  'bzip2'
+  'curl'
+  'fuse3'
+  'icu'
+  'lzfse'
+  'xz'
+  'libmtp'
+  'smbclient'
+  'libssh'
+  'systemd-libs'
+  'libzip'
+  'pkgconf'
+  'zlib'
+)
+source=("git+https://github.com/LingmoOS/lingmo-filemanager.git#commit=1982b4a261b3a11a94ecfa31c2297df7b5f6183a")
+sha256sums=('SKIP')
+
+build() {
+  cd "lingmo-filemanager"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "lingmo-filemanager"
+  DESTDIR="$pkgdir" cmake --install build
+}

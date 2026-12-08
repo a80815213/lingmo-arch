@@ -1,0 +1,6 @@
+out/
+.gpg-key
+# The signing key's private half is embedded in the workflow env, never
+# committed.
+ci/*.priv.b64
+.stage-push/
