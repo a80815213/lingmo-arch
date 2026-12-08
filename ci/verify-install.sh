@@ -47,6 +47,13 @@ echo "libraries"
 # the hook that normally refreshes ldconfig after an install is one of
 # them. Without this the cache is stale and every library reads as missing.
 ldconfig >/dev/null 2>&1 || true
+# DEBUG: show what ldconfig actually did, so a failure here is diagnosable
+# instead of a silent cache miss.
+echo "  debug: ldconfig exit: $(ldconfig >/dev/null 2>&1; echo $?)"
+echo "  debug: liblingmo files on disk:"
+ls -la /usr/lib/liblingmo-sdk* /usr/lib/liblingmo-graphics* 2>&1 | sed 's/^/    /'
+echo "  debug: cache entries:"
+ldconfig -p 2>/dev/null | grep -i lingmo | sed 's/^/    /'
 missing_lib=0
 # The libraries are liblingmo-sdk.so and liblingmo-graphics.so: the grep is
 # case-insensitive because the check used to be written libLingmoSDK, which
