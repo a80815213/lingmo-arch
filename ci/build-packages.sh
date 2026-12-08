@@ -81,14 +81,23 @@ say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 say "toolchain"
 pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 
-# PackageKit ships a post-transaction hook that refreshes its cache. There is
-# no PackageKit daemon inside the container, so the hook fails, pacman counts
-# the whole transaction as failed, and makepkg aborts the build on "command
-# failed to execute correctly" -- even though every package installed fine.
-# The hook cannot work here, so it is removed once.
-for d in /usr/share/libalpm/hooks /etc/pacman.d/hooks; do
-  [ -d "$d" ] && find "$d" -maxdepth 1 -iname '*packagekit*' -delete 2>/dev/null
+# Pacman hooks are written for real machines: they load kernel modules,
+# restart daemons, rebuild the initramfs and refresh caches. In a container
+# none of that works -- the system was not booted with systemd, there is no
+# PackageKit daemon -- and a hook that fails marks the whole transaction as
+# failed. makepkg then aborts on "command failed to execute correctly" even
+# though every package installed fine. The build only needs files on disk, so
+# every hook is removed once and the count is printed to prove it happened.
+HOOK_DIRS="/usr/share/libalpm/hooks /usr/share/alpm/hooks /etc/pacman.d/hooks"
+removed=0
+for d in $HOOK_DIRS; do
+  [ -d "$d" ] || continue
+  for f in "$d"/*.hook; do
+    [ -e "$f" ] || continue
+    rm -f "$f" && removed=$((removed + 1))
+  done
 done
+say "disabled $removed pacman hooks (they cannot run in a container)"
 
 if ! id "$BUILDER" >/dev/null 2>&1; then
   useradd -m -G wheel -s /bin/bash "$BUILDER"
