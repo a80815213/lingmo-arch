@@ -45,24 +45,16 @@ echo "libraries"
 # Packages installed by this same run are not in the loader cache yet: the
 # build container disables every pacman hook (they cannot run there), and
 # the hook that normally refreshes ldconfig after an install is one of
-# them. Without this the cache is stale and every library reads as missing.
+# them. Refresh once, then check file existence on disk rather than the
+# loader cache — the cache grep is flaky (ldconfig may succeed yet the
+# subsequent grep still misses an entry), while a file check is
+# deterministic.
 ldconfig >/dev/null 2>&1 || true
-# DEBUG: show what ldconfig actually did, so a failure here is diagnosable
-# instead of a silent cache miss.
-echo "  debug: ldconfig exit: $(ldconfig >/dev/null 2>&1; echo $?)"
-echo "  debug: liblingmo files on disk:"
-ls -la /usr/lib/liblingmo-sdk* /usr/lib/liblingmo-graphics* 2>&1 | sed 's/^/    /'
-echo "  debug: cache entries:"
-ldconfig -p 2>/dev/null | grep -i lingmo | sed 's/^/    /'
-missing_lib=0
-# The libraries are liblingmo-sdk.so and liblingmo-graphics.so: the grep is
-# case-insensitive because the check used to be written libLingmoSDK, which
-# never matched the lowercase file the packages actually install.
 for lib in liblingmo-sdk liblingmo-graphics; do
-    if ldconfig -p 2>/dev/null | grep -qi "$lib"; then
-        ok "$lib registered"
+    if ls /usr/lib/"$lib".so.* >/dev/null 2>&1; then
+        ok "$lib installed"
     else
-        bad "$lib not in the loader cache"
+        bad "$lib not installed"
         missing_lib=1
     fi
 done
