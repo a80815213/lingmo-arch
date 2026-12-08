@@ -13,16 +13,6 @@ sha256sums=('SKIP')
 
 build() {
   cd "lingmo_computer_use"
-  # Arch's rust package replaces crates.io with a vendored directory
-  # (/usr/share/cargo/registry) that nothing populates. Instead of
-  # redefining crates-io -- which cargo rejects because the system config
-  # already defines it -- override the vendored-sources target that the
-  # system config points to, so it downloads from the real registry.
-  mkdir -p .cargo
-  cat > .cargo/config.toml <<'TOML'
-[source.vendored-sources]
-registry = "sparse+https://index.crates.io/"
-TOML
   cargo build --release
 }
 
