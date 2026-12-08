@@ -22,6 +22,23 @@ makedepends=(
   'ninja'
   'git'
   'gtest'
+  # The SDK's exported CMake target does not carry its own link dependencies,
+  # and the cached SDK package predates them, so they are named here too.
+  'libglvnd'
+  'wayland'
+  'libxkbcommon'
+  'fontconfig'
+  'freetype2'
+  'harfbuzz'
+  'libpng'
+  'libjpeg-turbo'
+  'zlib'
+  'expat'
+  'libwebp'
+  'libtiff'
+  'libheif'
+  'libjxl'
+  'systemd-libs'
 )
 source=("git+https://github.com/LingmoOS/lingmo-wine.git#commit=818561b792b710c4840b3251726f9f911a1c69df")
 sha256sums=('SKIP')
