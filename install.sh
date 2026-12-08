@@ -128,6 +128,27 @@ if command -v systemctl >/dev/null; then
 
     say "刷新系统账号"
     systemd-sysusers >/dev/null 2>&1 || warn "systemd-sysusers 执行失败"
+
+    # seatd's socket is 0770 root:seat. A normal logind login is granted
+    # access through logind, but headless VMs, SSH sessions and manual
+    # launches have no logind seat — libseat then falls back to seatd and
+    # needs membership of the "seat" group. Add the invoking user (SUDO_USER
+    # when run via sudo) so the compositor can open /dev/dri in those cases
+    # too. The group is created by seatd, a hard dependency of lingmo-aurora.
+    target_user="${SUDO_USER:-$(id -un)}"
+    if [ "$target_user" != "root" ] && id "$target_user" >/dev/null 2>&1; then
+        if getent group seat >/dev/null 2>&1; then
+            if id -nG "$target_user" | tr ' ' '\n' | grep -qx seat; then
+                say "$target_user 已在 seat 组"
+            elif usermod -aG seat "$target_user" >/dev/null 2>&1; then
+                say "已将 $target_user 加入 seat 组（让合成器在无 logind 会话时也能访问显卡）"
+            else
+                warn "无法把 $target_user 加入 seat 组，无图形会话的合成器可能无法启动"
+            fi
+        else
+            warn "seat 组不存在（seatd 未正确安装），跳过加组"
+        fi
+    fi
 fi
 
 # ----------------------------------------------------------------- 6. report
@@ -138,7 +159,8 @@ echo
 cat <<'NEXT'
 下一步：
 
-  1. 注销当前会话（或重启），在登录界面的会话选择器里选 "Lingmo"
+  1. 注销当前会话（或重启）——新加入的 seat 组要重新登录才生效。
+     在登录界面的会话选择器里选 "Lingmo"
   2. 登录后打开终端验证：
 
          pgrep -af lingmo-aurora
