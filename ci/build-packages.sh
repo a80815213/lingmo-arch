@@ -218,14 +218,25 @@ if [ -n "${GPG_KEYID:-}" ] && [ -f "${GPG_KEY_FILE:-/src/.gpg-key}" ]; then
       # file in batch mode. Without it every reused package fails to sign and
       # the published repository ends up with unsigned packages, which pacman
       # then rejects because SigLevel is Required.
+      # The key ring was created as $BUILDER, but the package files come from
+      # makepkg runs, cache restores and repo-add, so ownership is not a given.
+      # A root-owned package is readable by gpg but gpg then cannot drop the
+      # signature next to it, and every sign attempt fails with EACCES.
+      rm -f "$f.sig"
+      chown "$BUILDER:$BUILDER" "$f"
       if sudo -u "$BUILDER" gpg --batch --yes --homedir "$KEY_HOME" \
-           --detach-sign --output "$f.sig" "$f" 2>/dev/null; then
+           --detach-sign --output "$f.sig" "$f"; then
+        chown "$BUILDER:$BUILDER" "$f.sig"
         SIG_COUNT=$((SIG_COUNT + 1))
       else
         say "failed to sign $(basename "$f")"
       fi
     done
     say "signing done: $SIG_COUNT signatures"
+    if (( SIG_COUNT != $(ls "$REPO"/*.pkg.tar.zst | wc -l) )); then
+      say "not every package could be signed, refusing to publish"
+      exit 1
+    fi
   else
     say "GPG key not found in the container keyring, skipping signing"
   fi
