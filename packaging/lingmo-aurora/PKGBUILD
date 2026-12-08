@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-aurora
 pkgver=1.0.ra9fc19b2
-pkgrel=5
+pkgrel=6
 pkgdesc="The Lingmo Aurora Wayland compositor, with window management, the desktop shell, the lock screen and Xwayland in one ..."
 arch=('x86_64')
 url="https://github.com/LingmoOS/aurora"
@@ -22,6 +22,12 @@ depends=(  'lingmo-sdk'
   'mesa'
   'systemd-libs'
   'wayland'
+  # aurora spawns /usr/bin/Xwayland at runtime (XWaylandServer::spawn) and
+  # upstream's README lists it as a runtime requirement. lingmo-wine happened
+  # to pull it in, but aurora must not depend on that coincidence.
+  'xorg-xwayland'
+  # Upstream README: "at runtime it needs adwaita-icon-theme and xwayland".
+  'adwaita-icon-theme'
 )
 makedepends=(
   'cmake'
@@ -48,8 +54,9 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/aurora.git#commit=a9fc19b275348c59c1f7f222cb1f13fab2a2aafb")
-sha256sums=('SKIP')
+source=("git+https://github.com/LingmoOS/aurora.git#commit=a9fc19b275348c59c1f7f222cb1f13fab2a2aafb"
+        'lingmo-aurora-drm-wrapper.sh')
+sha256sums=('SKIP' 'SKIP')
 
 build() {
   cd "aurora"
@@ -65,4 +72,13 @@ build() {
 package() {
   cd "aurora"
   DESTDIR="$pkgdir" cmake --install build
+
+  # Hyper-V / VMBus systems have no PCI bus, so libdrm enumerates no card and
+  # aurora aborts with "No DRM devices found" (black screen after login).
+  # Move the real binary aside and put a wrapper at the path lingmo-session
+  # calls, so every launch path gets an explicit --drm-device. The wrapper
+  # detects connected cards and is a no-op when one is already supplied.
+  install -d "$pkgdir/usr/lib/lingmo-aurora"
+  mv "$pkgdir/usr/bin/lingmo-aurora" "$pkgdir/usr/lib/lingmo-aurora/lingmo-aurora.real"
+  install -Dm755 "$srcdir/lingmo-aurora-drm-wrapper.sh" "$pkgdir/usr/bin/lingmo-aurora"
 }
