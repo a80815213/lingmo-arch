@@ -6,10 +6,9 @@ pkgdesc="Native global search for the Lingmo desktop"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-search"
 license=('GPL-3.0-or-later')
-depends=(
-  'lingmo-core'
+depends=(  'lingmo-core'
   'xdg-utils'
-    'icu',
+  'icu'
 )
 makedepends=(
   'cmake'

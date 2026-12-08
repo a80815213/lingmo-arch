@@ -6,8 +6,8 @@ pkgdesc="Lingmo Desktop — lingmo-dm"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-dm"
 license=('GPL-3.0-or-later')
-depends=(  'lingmo-aurora',
-  'linux-pam',
+depends=(  'lingmo-aurora'
+  'linux-pam'
 )
 makedepends=(
   'cmake'

@@ -6,22 +6,21 @@ pkgdesc="Native Windows application and Wine environment manager for Lingmo OS"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-wine"
 license=('GPL-3.0-or-later')
-depends=(
-  'python'
+depends=(  'python'
   'wine'
   'xorg-xwayland'
   'xdg-utils'
   'xdg-desktop-portal-lingmo'
-    'expat',
-  'fontconfig',
-  'freetype2',
-  'harfbuzz',
-  'libheif',
-  'libjxl',
-  'libpng',
-  'libxkbcommon',
-  'wayland',
-  'zlib',
+  'expat'
+  'fontconfig'
+  'freetype2'
+  'harfbuzz'
+  'libheif'
+  'libjxl'
+  'libpng'
+  'libxkbcommon'
+  'wayland'
+  'zlib'
 )
 makedepends=(
   'cmake'

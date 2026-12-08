@@ -6,17 +6,17 @@ pkgdesc="Lingmo Desktop — lingmo_filemanager"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-filemanager"
 license=('GPL-3.0-or-later')
-depends=(  'udisks2',
-  'fuse3',
-  'ca-certificates',
-  'lingmo-sdk',
-  'lingmo-framework',
-  'fontconfig',
-  'freetype2',
-  'icu',
-  'libarchive',
-  'systemd-libs',
-  'zlib',
+depends=(  'udisks2'
+  'fuse3'
+  'ca-certificates'
+  'lingmo-sdk'
+  'lingmo-framework'
+  'fontconfig'
+  'freetype2'
+  'icu'
+  'libarchive'
+  'systemd-libs'
+  'zlib'
 )
 makedepends=(
   'cmake'

@@ -6,8 +6,8 @@ pkgdesc="Lingmo OS archive manager"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-archive-manager"
 license=('GPL-3.0-or-later')
-depends=(  'libarchive',
-  'lingmo-sdk',
+depends=(  'libarchive'
+  'lingmo-sdk'
 )
 makedepends=(
   'cmake'

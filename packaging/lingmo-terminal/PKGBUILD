@@ -6,9 +6,9 @@ pkgdesc="Lingmo Desktop — lingmo_terminal"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-terminal"
 license=('GPL-3.0-or-later')
-depends=('lingmo-sdk'
-    'icu',
-  'libxkbcommon',
+depends=(  'lingmo-sdk'
+  'icu'
+  'libxkbcommon'
 )
 makedepends=(
   'cmake'

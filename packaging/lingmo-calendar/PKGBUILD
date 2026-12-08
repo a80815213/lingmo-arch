@@ -6,22 +6,19 @@ pkgdesc="Lingmo Desktop — lingmo_calendar"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_calendar"
 license=('GPL-3.0-or-later')
-depends=(
-  'lingmo-sdk',
-  # libical 3 installs into its own prefix; the calendar binary links it
-  # at runtime, so it is a runtime dependency, not only a build-time one.
-  'libical3',
-  'expat',
-  'fontconfig',
-  'freetype2',
-  'harfbuzz',
-  'icu',
-  'libheif',
-  'libjxl',
-  'libpng',
-  'libxkbcommon',
-  'wayland',
-  'zlib',
+depends=(  'lingmo-sdk'
+  'libical3'
+  'expat'
+  'fontconfig'
+  'freetype2'
+  'harfbuzz'
+  'icu'
+  'libheif'
+  'libjxl'
+  'libpng'
+  'libxkbcommon'
+  'wayland'
+  'zlib'
 )
 makedepends=(
   'cmake'

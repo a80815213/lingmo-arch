@@ -6,11 +6,11 @@ pkgdesc="lingmo-installer"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-installer"
 license=('GPL-3.0-or-later')
-depends=('os-prober'
-    'kcoreaddons',
-  'kcrash',
-  'qt6-base',
-  'qt6-declarative',
+depends=(  'os-prober'
+  'kcoreaddons'
+  'kcrash'
+  'qt6-base'
+  'qt6-declarative'
 )
 makedepends=(
   'cmake'

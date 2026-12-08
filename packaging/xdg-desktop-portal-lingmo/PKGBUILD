@@ -6,12 +6,11 @@ pkgdesc="Lingmo Desktop — xdg_desktop_portal_lingmo"
 arch=('x86_64')
 url="https://github.com/LingmoOS/xdg_desktop_portal_lingmo"
 license=('GPL-3.0-or-later')
-depends=(
-  'xdg-desktop-portal'
+depends=(  'xdg-desktop-portal'
   'lingmo-sdk'
-    'libpipewire',
-  'mesa',
-  'wayland',
+  'libpipewire'
+  'mesa'
+  'wayland'
 )
 makedepends=(
   'cmake'

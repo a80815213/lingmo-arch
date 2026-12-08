@@ -6,9 +6,9 @@ pkgdesc="Native Lingmo font viewer and installer (FreeType + fontconfig)"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-font-viewer"
 license=('GPL-3.0-or-later')
-depends=('lingmo-sdk'
-    'fontconfig',
-  'freetype2',
+depends=(  'lingmo-sdk'
+  'fontconfig'
+  'freetype2'
 )
 makedepends=(
   'cmake'

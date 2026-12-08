@@ -6,8 +6,8 @@ pkgdesc="lingmo-photos"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-photos"
 license=('GPL-3.0-or-later')
-depends=(  'lingmo-sdk',
-  'glib2',
+depends=(  'lingmo-sdk'
+  'glib2'
 )
 makedepends=(
   'cmake'

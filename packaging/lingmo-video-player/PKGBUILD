@@ -6,8 +6,8 @@ pkgdesc="Lingmo Desktop — lingmo_video_player"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_video_player"
 license=('GPL-3.0-or-later')
-depends=('lingmo-sdk'
-    'icu',
+depends=(  'lingmo-sdk'
+  'icu'
 )
 makedepends=(
   'cmake'

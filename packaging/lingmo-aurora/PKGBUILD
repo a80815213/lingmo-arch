@@ -6,22 +6,22 @@ pkgdesc="The Lingmo Aurora Wayland compositor, with window management, the deskt
 arch=('x86_64')
 url="https://github.com/LingmoOS/aurora"
 license=('GPL-3.0-or-later')
-depends=(  'lingmo-sdk',
-  'lingmo-framework',
-  'seatd',
-  'linux-pam',
-  'fontconfig',
-  'freetype2',
-  'harfbuzz',
-  'icu',
-  'libdrm',
-  'libinput',
-  'libpipewire',
-  'libxcb',
-  'libxkbcommon',
-  'mesa',
-  'systemd-libs',
-  'wayland',
+depends=(  'lingmo-sdk'
+  'lingmo-framework'
+  'seatd'
+  'linux-pam'
+  'fontconfig'
+  'freetype2'
+  'harfbuzz'
+  'icu'
+  'libdrm'
+  'libinput'
+  'libpipewire'
+  'libxcb'
+  'libxkbcommon'
+  'mesa'
+  'systemd-libs'
+  'wayland'
 )
 makedepends=(
   'cmake'

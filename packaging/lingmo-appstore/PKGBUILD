@@ -6,11 +6,10 @@ pkgdesc="lingmo-appstore"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-appstore"
 license=('GPL-3.0-or-later')
-depends=(
-  'curl'
+depends=(  'curl'
   'lingmo-sdk'
   'polkit'
-    'zlib',
+  'zlib'
 )
 makedepends=(
   'cmake'

@@ -6,7 +6,7 @@ pkgdesc="Reminders for Lingmo OS: smart lists, tickable reminders, flags, due da
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-reminders"
 license=('GPL-3.0-or-later')
-depends=(  'lingmo-sdk',
+depends=(  'lingmo-sdk'
 )
 makedepends=(
   'cmake'

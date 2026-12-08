@@ -6,8 +6,7 @@ pkgdesc="Lingmo Desktop — lingmo-core"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-core"
 license=('GPL-3.0-or-later')
-depends=(
-  'accountsservice'
+depends=(  'accountsservice'
   'polkit'
   'gsettings-desktop-schemas'
   'lingmo-sdk'
@@ -16,12 +15,11 @@ depends=(
   'libpipewire'
   'sound-theme-freedesktop'
   'xdg-utils'
-    'fontconfig',
-  'icu',
-  'libpipewire',
-  'mesa',
-  'qt6-base',
-  'wayland',
+  'fontconfig'
+  'icu'
+  'mesa'
+  'qt6-base'
+  'wayland'
 )
 makedepends=(
   'cmake'
