@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-filemanager
 pkgver=1.0.r1982b4a2
-pkgrel=4
+pkgrel=5
 pkgdesc="Lingmo Desktop — lingmo_filemanager"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-filemanager"
@@ -15,6 +15,9 @@ depends=(  'udisks2'
   'freetype2'
   'icu'
   'libarchive'
+  'libzip'
+  'libmtp'
+  'smbclient'
   'systemd-libs'
   'zlib'
 )
@@ -23,6 +26,9 @@ makedepends=(
   'lingmo-sdk'
   'lingmo-framework'
   'libarchive'
+  'libzip'
+  'libmtp'
+  'smbclient'
   'bzip2'
   'curl'
   'fuse3'
