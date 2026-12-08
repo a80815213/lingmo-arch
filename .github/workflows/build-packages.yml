@@ -8,6 +8,11 @@ name: build packages
 # Trigger it by hand with `gh workflow run`.
 
 on:
+  # Any push to main rebuilds what changed and publishes it: the cache
+  # reuses every package that did not change, so a small commit costs a
+  # small build, not another hour of Skia.
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       packages:
