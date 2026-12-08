@@ -138,6 +138,16 @@ ci/build-packages.sh lingmo-calculator
 GitHub Actions 里也是同一套：`build packages` 工作流手动触发，产物作为 artifact
 上传并发布到 GitHub Pages。没有配 push 触发——一次全量要编 Skia，约一小时。
 
+```bash
+gh workflow run "build packages" -f packages=""            # 全量
+gh workflow run "build packages" -f packages="cadence lingmo-graphics"
+```
+
+**编译只应该在 Actions 里做。** Skia 的源码在 `skia.googlesource.com`，国内网络
+基本连不上；本地或国内 VM 上跑 `makepkg` 会卡在 `prepare()` 拉源码这一步，就算
+能拉下来，一核 1 GB 的机器也编不动。本地唯一值得做的是 `makepkg --printsrcinfo`
+这类静态校验，真正的编译交给 runner（4 核 16 GB，到 googlesource 是直连）。
+
 ## 故障排查
 
 **安装时报 `target not found`**

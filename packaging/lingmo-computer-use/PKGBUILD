@@ -6,7 +6,7 @@ pkgdesc="Lingmo Desktop — lingmo_computer_use"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_computer_use"
 license=('GPL-3.0-or-later')
-depends=('lingmo-compositor')
+depends=('lingmo-aurora')
 makedepends=('rust' 'git')
 source=("git+https://github.com/LingmoOS/lingmo_computer_use.git#commit=fa62daac901eab17ccd14762ca962f846ccb506c")
 sha256sums=('SKIP')

@@ -8,7 +8,7 @@ url="https://github.com/LingmoOS/lingmo-music-player"
 license=('GPL-3.0-or-later')
 depends=(
   'lingmo-sdk'
-  'mpv-libs'
+  'mpv'
 )
 makedepends=(
   'cmake'
