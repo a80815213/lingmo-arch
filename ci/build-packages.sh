@@ -81,6 +81,15 @@ say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 say "toolchain"
 pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 
+# PackageKit ships a post-transaction hook that refreshes its cache. There is
+# no PackageKit daemon inside the container, so the hook fails, pacman counts
+# the whole transaction as failed, and makepkg aborts the build on "command
+# failed to execute correctly" -- even though every package installed fine.
+# The hook cannot work here, so it is removed once.
+for d in /usr/share/libalpm/hooks /etc/pacman.d/hooks; do
+  [ -d "$d" ] && find "$d" -maxdepth 1 -iname '*packagekit*' -delete 2>/dev/null
+done
+
 if ! id "$BUILDER" >/dev/null 2>&1; then
   useradd -m -G wheel -s /bin/bash "$BUILDER"
   printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$BUILDER" > /etc/sudoers.d/10-builder
