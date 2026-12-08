@@ -36,6 +36,12 @@ sha256sums=('SKIP')
 
 build() {
   cd "lingmo_qt_plugins"
+  # platformtheme/CMakeLists.txt runs
+  #   find_program(QT_PATHS_EXECUTABLE NAMES qtpaths6 REQUIRED)
+  # with no PATHS hint, so it only looks at PATH. Arch ships qtpaths6 in
+  # qt6-base under /usr/lib/qt6/bin, which is not on PATH, and configure dies
+  # with "Could not find QT_PATHS_EXECUTABLE".
+  export PATH="/usr/lib/qt6/bin:$PATH"
   cmake -S . -B build -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
