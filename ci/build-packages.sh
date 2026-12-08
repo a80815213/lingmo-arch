@@ -81,6 +81,14 @@ say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 say "toolchain"
 pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 
+# Arch's rust package points cargo at /usr/share/cargo/registry for its
+# system-wide registry, but the directory is not created until something
+# populates it. cargo then fails with "failed to read root of directory
+# source: /usr/share/cargo/registry ... No such file or directory" before
+# it can download anything. Create it once here; the builder user can write
+# to it because the whole build runs in the same container.
+mkdir -p /usr/share/cargo/registry
+
 # Pacman hooks are written for real machines: they load kernel modules,
 # restart daemons, rebuild the initramfs and refresh caches. In a container
 # none of that works -- the system was not booted with systemd, there is no
