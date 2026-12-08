@@ -21,6 +21,18 @@ makedepends=(
 source=("git+https://github.com/LingmoOS/lingmo_calendar.git#commit=4a7ff854628d1c9a438d1d8f5401a4fba078529b")
 sha256sums=('SKIP')
 
+prepare() {
+  cd "lingmo_calendar"
+  # libical 4.0 dropped icaldurationtype_as_int; the value it returned was the
+  # duration in seconds, which icaldurationtype_as_seconds still returns. Only
+  # rewrite the call when the header does not declare it, so this keeps
+  # working against libical 3.x.
+  if ! grep -rq 'icaldurationtype_as_int' /usr/include/libical/ 2>/dev/null; then
+    sed -i 's/icaldurationtype_as_int(/icaldurationtype_as_seconds(/g' \
+      src/eventfile.cpp
+  fi
+}
+
 build() {
   cd "lingmo_calendar"
   cmake -S . -B build -G Ninja \
