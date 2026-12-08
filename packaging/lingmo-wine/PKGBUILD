@@ -28,7 +28,11 @@ sha256sums=('SKIP')
 
 build() {
   cd "lingmo-wine"
+  # The SDK's exported CMake target does not carry its own link dependencies,
+  # so the linker is handed them directly -- the same list lingmo-calendar
+  # needs. Without them the link fails on heif_* and gl* symbols.
   cmake -S . -B build -G Ninja \
+    -DCMAKE_EXE_LINKER_FLAGS="-lGL -lwayland-client -lxkbcommon -lfontconfig -lfreetype -lharfbuzz -lpng -ljpeg -lz -lexpat -lwebp -ltiff -lheif -ljxl -lsystemd" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \

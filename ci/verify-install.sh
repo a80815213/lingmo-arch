@@ -61,6 +61,9 @@ else
 fi
 
 echo "unresolved libraries"
+# Packages installed in this same run are not in the loader cache yet;
+# without this, ldd reports "not found" for libraries that are there.
+ldconfig >/dev/null 2>&1 || true
 broken=$(find /usr/bin /usr/lib -maxdepth 3 -type f -perm -u+x 2>/dev/null \
     | xargs -r ldd 2>/dev/null | grep "not found" | sort -u | head -20 || true)
 if [ -z "$broken" ]; then
