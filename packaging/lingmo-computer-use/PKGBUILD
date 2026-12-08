@@ -13,6 +13,13 @@ sha256sums=('SKIP')
 
 build() {
   cd "lingmo_computer_use"
+  # makepkg runs this through fakeroot with a scrubbed environment, so
+  # CARGO_HOME is not inherited and cargo cannot find its registry cache:
+  # "failed to get `base64` as a dependency ... No such file or directory".
+  # Point it at a writable directory and use the HTTP sparse index instead of
+  # cloning the git index, which needs git config the container does not have.
+  export CARGO_HOME="$HOME/.cargo"
+  export CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse
   cargo build --release
 }
 
