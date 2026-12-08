@@ -1,12 +1,29 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-qt-plugins
 pkgver=1.0.r75654292
-pkgrel=1
+pkgrel=2
 pkgdesc="Lingmo Desktop — lingmo_qt_plugins"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_qt_plugins"
 license=('GPL-3.0-or-later')
-depends=()
+# The plugins are shared objects loaded into a Qt6 process: every library
+# they link against has to be installed for the desktop to start, so the
+# runtime dependencies are declared here, not just the build-time ones.
+depends=(
+  'qt6-base'
+  'qt6-declarative'
+  'kconfig'
+  'kcoreaddons'
+  'kguiaddons'
+  'ki18n'
+  'kiconthemes'
+  'kcolorscheme'
+  'kwindowsystem'
+  'librsvg'
+  'libheif'
+  'libjxl'
+  'wayland'
+)
 makedepends=(
   'cmake'
   'extra-cmake-modules'

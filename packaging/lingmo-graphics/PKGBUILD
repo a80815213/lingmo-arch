@@ -1,12 +1,12 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-graphics
 pkgver=1.0.re91e2a48
-pkgrel=1
+pkgrel=2
 pkgdesc="Independent CSS-style theming engine and reference widgets for LingmoOS"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-graphics"
 license=('GPL-3.0-or-later')
-depends=()
+depends=('freetype2' 'libpng')
 makedepends=(
   'cmake'
   'ninja'

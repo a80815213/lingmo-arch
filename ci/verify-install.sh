@@ -48,8 +48,11 @@ echo "libraries"
 # them. Without this the cache is stale and every library reads as missing.
 ldconfig >/dev/null 2>&1 || true
 missing_lib=0
-for lib in libLingmoSDK libLingmoGraphics; do
-    if ldconfig -p 2>/dev/null | grep -q "$lib"; then
+# The libraries are liblingmo-sdk.so and liblingmo-graphics.so: the grep is
+# case-insensitive because the check used to be written libLingmoSDK, which
+# never matched the lowercase file the packages actually install.
+for lib in liblingmo-sdk liblingmo-graphics; do
+    if ldconfig -p 2>/dev/null | grep -qi "$lib"; then
         ok "$lib registered"
     else
         bad "$lib not in the loader cache"

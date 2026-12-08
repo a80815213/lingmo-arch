@@ -1,12 +1,12 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-calculator
 pkgver=1.0.r33d7ec8f
-pkgrel=1
+pkgrel=2
 pkgdesc="lingmo-calculator"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-calculator"
 license=('GPL-3.0-or-later')
-depends=()
+depends=('lingmo-sdk')
 makedepends=(
   'cmake'
   'gettext'
