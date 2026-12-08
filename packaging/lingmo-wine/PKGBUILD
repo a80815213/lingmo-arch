@@ -21,6 +21,7 @@ makedepends=(
   'python'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-wine.git#commit=818561b792b710c4840b3251726f9f911a1c69df")
 sha256sums=('SKIP')

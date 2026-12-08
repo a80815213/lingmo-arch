@@ -12,6 +12,7 @@ makedepends=(
   'extra-cmake-modules'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-wallpapers.git#commit=8d4de2c86631a1dcd7975e7ef9a501705c04977b")
 sha256sums=('SKIP')

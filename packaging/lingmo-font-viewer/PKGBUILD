@@ -15,6 +15,7 @@ makedepends=(
   'lingmo-sdk'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-font-viewer.git#commit=558a2610ed33287dc47d918df67a90710b30eff1")
 sha256sums=('SKIP')

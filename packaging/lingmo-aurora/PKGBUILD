@@ -33,6 +33,7 @@ makedepends=(
   'libxcb'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/aurora.git#commit=a9fc19b275348c59c1f7f222cb1f13fab2a2aafb")
 sha256sums=('SKIP')

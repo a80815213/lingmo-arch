@@ -22,6 +22,7 @@ makedepends=(
   'systemd-libs'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/xdg_desktop_portal_lingmo.git#commit=ba7459624682cc48aba5231bbfdfea14133423c5")
 sha256sums=('SKIP')

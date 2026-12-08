@@ -15,6 +15,7 @@ makedepends=(
   'pkgconf'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-archive-manager.git#commit=8a326a3a267e342d25b377d6eb6c55a0e8b20e3b")
 sha256sums=('SKIP')

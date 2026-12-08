@@ -18,6 +18,7 @@ makedepends=(
   'zlib'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-appstore.git#commit=294e3f309ccac2a5479f33ebb063abec15dcda5d")
 sha256sums=('SKIP')

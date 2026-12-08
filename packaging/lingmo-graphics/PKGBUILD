@@ -14,6 +14,7 @@ makedepends=(
   'freetype2'
   'libpng'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-graphics.git#commit=e91e2a4824ce90a87ecc1343915d28ea3eb239ff")
 sha256sums=('SKIP')

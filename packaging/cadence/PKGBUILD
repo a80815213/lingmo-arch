@@ -13,6 +13,7 @@ makedepends=(
   'pkgconf'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/cadence.git#commit=84076e5fcbadda1af2d32705c9c7d784731c76cb")
 sha256sums=('SKIP')

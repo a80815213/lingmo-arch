@@ -33,6 +33,7 @@ makedepends=(
   'zlib'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-filemanager.git#commit=1982b4a261b3a11a94ecfa31c2297df7b5f6183a")
 sha256sums=('SKIP')

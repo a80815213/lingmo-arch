@@ -32,6 +32,7 @@ makedepends=(
   'libjxl'
   'lingmo-graphics'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-sdk.git#commit=fb667a11d966f6286374f69e7001e90557d7092a")
 sha256sums=('SKIP')

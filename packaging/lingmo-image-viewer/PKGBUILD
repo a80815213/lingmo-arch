@@ -13,6 +13,7 @@ makedepends=(
   'pkgconf'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-image-viewer.git#commit=b6724168874b6c9fb5c5afbaa36f675b993755fb")
 sha256sums=('SKIP')

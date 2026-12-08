@@ -17,6 +17,7 @@ makedepends=(
   'lingmo-framework'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo-disk-manager.git#commit=5795d5e273b2d07a400afb09a57f9a064b9ad1df")
 sha256sums=('SKIP')

@@ -12,6 +12,7 @@ makedepends=(
   'gtk-update-icon-cache'
   'ninja'
   'git'
+  'gtest'
 )
 source=("git+https://github.com/LingmoOS/lingmo_icon_theme.git#commit=0b6a4bab253154b786c51c9978960471fd98c88b")
 sha256sums=('SKIP')

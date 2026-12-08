@@ -7,7 +7,7 @@ arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-grub-config"
 license=('GPL-3.0-or-later')
 depends=('grub')
-makedepends=('cmake' 'ninja' 'git')
+makedepends=('cmake' 'ninja' 'git' 'gtest')
 source=("git+https://github.com/LingmoOS/lingmo-grub-config.git#commit=e9fc35588d7c751f0f35e5365f982860e15487fd")
 sha256sums=('SKIP')
 
