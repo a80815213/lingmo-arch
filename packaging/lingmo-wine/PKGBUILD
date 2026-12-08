@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-wine
 pkgver=1.0.r818561b7
-pkgrel=2
+pkgrel=3
 pkgdesc="Native Windows application and Wine environment manager for Lingmo OS"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-wine"

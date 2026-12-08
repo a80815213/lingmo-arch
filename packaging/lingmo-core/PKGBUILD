@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-core
 pkgver=1.0.r5510977a
-pkgrel=3
+pkgrel=4
 pkgdesc="Lingmo Desktop — lingmo-core"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-core"

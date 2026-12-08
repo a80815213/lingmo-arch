@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-installer
 pkgver=1.0.r520f7d2d
-pkgrel=2
+pkgrel=3
 pkgdesc="lingmo-installer"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-installer"

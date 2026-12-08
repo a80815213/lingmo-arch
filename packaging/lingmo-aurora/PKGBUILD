@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-aurora
 pkgver=1.0.ra9fc19b2
-pkgrel=4
+pkgrel=5
 pkgdesc="The Lingmo Aurora Wayland compositor, with window management, the desktop shell, the lock screen and Xwayland in one ..."
 arch=('x86_64')
 url="https://github.com/LingmoOS/aurora"

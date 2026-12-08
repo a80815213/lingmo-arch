@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=xdg-desktop-portal-lingmo
 pkgver=1.0.rba745962
-pkgrel=2
+pkgrel=3
 pkgdesc="Lingmo Desktop — xdg_desktop_portal_lingmo"
 arch=('x86_64')
 url="https://github.com/LingmoOS/xdg_desktop_portal_lingmo"

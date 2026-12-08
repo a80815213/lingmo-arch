@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-search
 pkgver=1.0.r4ece74af
-pkgrel=2
+pkgrel=3
 pkgdesc="Native global search for the Lingmo desktop"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-search"

@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-font-viewer
 pkgver=1.0.r558a2610
-pkgrel=2
+pkgrel=3
 pkgdesc="Native Lingmo font viewer and installer (FreeType + fontconfig)"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-font-viewer"

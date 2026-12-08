@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-calculator
 pkgver=1.0.r33d7ec8f
-pkgrel=2
+pkgrel=3
 pkgdesc="lingmo-calculator"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-calculator"

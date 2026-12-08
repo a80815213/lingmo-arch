@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-qt-plugins
 pkgver=1.0.r75654292
-pkgrel=2
+pkgrel=3
 pkgdesc="Lingmo Desktop — lingmo_qt_plugins"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_qt_plugins"

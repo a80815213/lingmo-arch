@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-photos
 pkgver=1.0.rae303038
-pkgrel=3
+pkgrel=4
 pkgdesc="lingmo-photos"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-photos"
