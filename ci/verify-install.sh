@@ -42,6 +42,11 @@ else
 fi
 
 echo "libraries"
+# Packages installed by this same run are not in the loader cache yet: the
+# build container disables every pacman hook (they cannot run there), and
+# the hook that normally refreshes ldconfig after an install is one of
+# them. Without this the cache is stale and every library reads as missing.
+ldconfig >/dev/null 2>&1 || true
 missing_lib=0
 for lib in libLingmoSDK libLingmoGraphics; do
     if ldconfig -p 2>/dev/null | grep -q "$lib"; then
@@ -61,9 +66,6 @@ else
 fi
 
 echo "unresolved libraries"
-# Packages installed in this same run are not in the loader cache yet;
-# without this, ldd reports "not found" for libraries that are there.
-ldconfig >/dev/null 2>&1 || true
 broken=$(find /usr/bin /usr/lib -maxdepth 3 -type f -perm -u+x 2>/dev/null \
     | xargs -r ldd 2>/dev/null | grep "not found" | sort -u | head -20 || true)
 if [ -z "$broken" ]; then
