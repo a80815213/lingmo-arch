@@ -1,1 +1,39 @@
-<!doctype html><meta charset=utf-8><title>lingmo-arch</title><p>repo not published yet
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>lingmo-arch — Lingmo 桌面一键安装</title>
+<style>
+  body{font:16px/1.7 system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1.2rem;color:#1c1c1e}
+  code{background:#f2f2f7;padding:.15em .4em;border-radius:4px;font-size:.92em}
+  pre{background:#f2f2f7;padding:1rem;border-radius:8px;overflow-x:auto}
+  pre code{background:none;padding:0}
+  h1{font-size:1.6rem;margin-bottom:.3rem}
+  .sub{color:#6e6e73;margin-top:0}
+  .cmd{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:1rem 1.2rem;
+       font-size:.95em;overflow-x:auto;margin:1rem 0}
+  .cmd code{background:none;color:#e2e8f0;padding:0}
+</style>
+<h1>lingmo-arch</h1>
+<p class="sub">Lingmo 桌面环境的 Arch Linux pacman 仓库</p>
+
+<h2>一键安装</h2>
+<p>在 <strong>Arch Linux</strong>（及其衍生版）上执行：</p>
+<div class="cmd"><code>curl -fsSL https://a80815213.github.io/lingmo-arch/install.sh | sudo bash</code></div>
+<p>脚本自动：添加仓库 → 导入签名公钥 → 刷新数据库 → 安装
+<code>lingmo-desktop</code> → 启用 seatd。可重复运行，不会重复添加。</p>
+
+<h2>手动安装</h2>
+<pre><code>[lingmo-arch]
+SigLevel = Required DatabaseOptional
+Server = https://a80815213.github.io/lingmo-arch</code></pre>
+<pre><code>sudo pacman -Syy
+sudo pacman -S lingmo-desktop</code></pre>
+
+<h2>签名</h2>
+<p>公钥不在 keyserver 上，下载本目录下的 <code>lingmo-key.asc</code> 本地导入：</p>
+<pre><code>curl -O https://a80815213.github.io/lingmo-arch/lingmo-key.asc
+sudo pacman-key --add lingmo-key.asc
+sudo pacman-key --lsign-key AB61722761CB158D6EA2B979C44206C1C1D0386D</code></pre>
+
+<p>源码与文档：<a href="https://github.com/a80815213/lingmo-arch">github.com/a80815213/lingmo-arch</a></p>
+</html>
