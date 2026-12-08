@@ -79,6 +79,23 @@ ORDER=(
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 
 say "toolchain"
+
+# A transaction that installs or upgrades the linux package ends with the
+# mkinitcpio hook (Exec = /usr/bin/mkinitcpio -p linux, AbortOnFailure).
+# In a container that hook cannot work: kmod cannot query a kernel that
+# is not running, so mkinitcpio dies with "Cannot acquire used modules"
+# and pacman aborts the whole transaction. lingmo-wine pulls ntsync-autoload,
+# which pulls linux, which used to fail the build here. Hand mkinitcpio a
+# configuration with no autodetect modules so the hook still exits 0 and
+# the transaction completes; only files on disk are needed to build.
+cat > /etc/mkinitcpio.conf <<'EOF'
+MODULES=()
+BINDS=(/etc/mkinitcpio.d/*)
+FILES=()
+HOOKS=(base)
+COMPRESSION=zstd
+EOF
+
 pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 
 # Pacman hooks are written for real machines: they load kernel modules,
