@@ -17,6 +17,23 @@ makedepends=(
   'ninja'
   'git'
   'gtest'
+  # The SDK's exported CMake target does not carry its own link dependencies,
+  # so anything that links against it has to name them itself.
+  'libglvnd'
+  'wayland'
+  'libxkbcommon'
+  'fontconfig'
+  'freetype2'
+  'harfbuzz'
+  'libpng'
+  'libjpeg-turbo'
+  'zlib'
+  'expat'
+  'libwebp'
+  'libtiff'
+  'libheif'
+  'libjxl'
+  'systemd-libs'
 )
 source=("git+https://github.com/LingmoOS/lingmo_calendar.git#commit=4a7ff854628d1c9a438d1d8f5401a4fba078529b")
 sha256sums=('SKIP')
@@ -30,7 +47,14 @@ build() {
   # directory. Putting that directory first is enough: CMakeLists asks for
   # `libical`, and the include path that comes back resolves ical.h to 3.x.
   export PKG_CONFIG_PATH="/usr/lib/libical3/pkgconfig:${PKG_CONFIG_PATH:-}"
+  # The SDK's exported target links liblingmo-sdk without its own dependencies,
+  # so the linker is handed those libraries directly. Without them the link
+  # fails on glBlendFunc, wl_proxy_destroy and friends.
+  SDK_LIBS="-lGL -lwayland-client -lxkbcommon -lfontconfig -lfreetype \
+           -lharfbuzz -lpng -ljpeg -lz -lexpat -lwebp -ltiff -lheif \
+           -ljxl -lsystemd"
   cmake -S . -B build -G Ninja \
+    -DCMAKE_EXE_LINKER_FLAGS="$SDK_LIBS" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \

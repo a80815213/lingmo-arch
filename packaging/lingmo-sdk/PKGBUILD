@@ -6,7 +6,29 @@ pkgdesc="Lingmo Desktop — SDK"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-sdk"
 license=('GPL-3.0-or-later')
-depends=()
+# The library dlopen's nothing and links all of these at runtime. The
+# exported CMake target does not carry them, so without this list a user who
+# installs the SDK on a minimal system gets libGL.so.1 => not found at run
+# time rather than at install time.
+depends=(
+  'lingmo-graphics'
+  'libglvnd'
+  'wayland'
+  'libxkbcommon'
+  'systemd-libs'
+  'fontconfig'
+  'freetype2'
+  'harfbuzz'
+  'icu'
+  'libpng'
+  'libjpeg-turbo'
+  'zlib'
+  'expat'
+  'libwebp'
+  'libtiff'
+  'libheif'
+  'libjxl'
+)
 makedepends=(
   'cmake'
   'clang'
