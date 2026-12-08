@@ -13,17 +13,14 @@ sha256sums=('SKIP')
 
 build() {
   cd "lingmo_computer_use"
-  # Arch's rust package replaces crates.io with a local vendored directory
-  # (/usr/share/cargo/registry) that nothing populates. cargo then reports
-  # "no matching package named `base64` found" because it searches an empty
-  # folder. A project-level .cargo/config.toml overrides the system config
-  # and points cargo at the real crates.io sparse index.
+  # Arch's rust package replaces crates.io with a vendored directory
+  # (/usr/share/cargo/registry) that nothing populates. Instead of
+  # redefining crates-io -- which cargo rejects because the system config
+  # already defines it -- override the vendored-sources target that the
+  # system config points to, so it downloads from the real registry.
   mkdir -p .cargo
   cat > .cargo/config.toml <<'TOML'
-[source.crates-io]
-replace-with = "my-sparse"
-
-[source.my-sparse]
+[source.vendored-sources]
 registry = "sparse+https://index.crates.io/"
 TOML
   cargo build --release
