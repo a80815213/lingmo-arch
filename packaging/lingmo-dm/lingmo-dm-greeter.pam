@@ -1,0 +1,19 @@
+#%PAM-1.0
+# Arch Linux PAM stack for the lingmo-dm greeter. The greeter runs as its own
+# system user with no password, so it only needs account/session setup. The
+# upstream Debian stack used "@include common-*" which Arch's PAM rejects.
+
+auth    required    pam_permit.so
+
+account include     system-auth
+
+session optional    pam_keyinit.so force revoke
+session required    pam_limits.so
+session required    pam_loginuid.so
+session include     system-auth
+-session optional   pam_systemd.so
+
+password required   pam_deny.so
+
+session required    pam_env.so
+session required    pam_env.so envfile=/etc/locale.conf

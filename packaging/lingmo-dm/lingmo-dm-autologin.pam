@@ -1,0 +1,19 @@
+#%PAM-1.0
+# Arch Linux PAM stack for lingmo-dm autologin. Skips password authentication
+# but still runs account/session checks. Upstream's "@include common-*" is a
+# Debian-ism that Arch's PAM rejects ("illegal module type: @include").
+
+auth    required    pam_nologin.so
+auth    required    pam_succeed_if.so user != root quiet_success
+auth    required    pam_permit.so
+
+account include     system-auth
+
+session optional    pam_keyinit.so force revoke
+session required    pam_limits.so
+session required    pam_loginuid.so
+session include     system-auth
+-session optional   pam_gnome_keyring.so auto_start
+
+session required    pam_env.so
+session required    pam_env.so envfile=/etc/locale.conf user_readenv=1

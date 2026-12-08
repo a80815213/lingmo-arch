@@ -1,0 +1,25 @@
+#%PAM-1.0
+# Arch Linux PAM stack for lingmo-dm. Upstream ships a Debian stack that uses
+# "@include common-*" (invalid module type on Arch, and the common-* files do
+# not exist here), so login would fail with a broken stack. Arch uses
+# "include system-*" instead.
+
+auth    requisite   pam_nologin.so
+auth    required    pam_succeed_if.so user != root quiet_success
+auth    include     system-auth
+-auth   optional    pam_gnome_keyring.so
+
+account include     system-auth
+
+password include    system-auth
+
+session optional    pam_keyinit.so force revoke
+session required    pam_limits.so
+session required    pam_loginuid.so
+session include     system-auth
+-session optional   pam_gnome_keyring.so auto_start
+
+# pam_env goes last: what it sets can affect the modules above. Arch keeps
+# the locale in /etc/locale.conf (upstream's /etc/default/locale is Debian).
+session required    pam_env.so
+session required    pam_env.so envfile=/etc/locale.conf user_readenv=1

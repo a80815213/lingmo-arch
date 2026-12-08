@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-dm
 pkgver=1.0.rad347792
-pkgrel=6
+pkgrel=7
 pkgdesc="Lingmo Desktop — lingmo-dm"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-dm"
@@ -18,9 +18,13 @@ makedepends=(
   'git'
   'gtest'
 )
+backup=('etc/pam.d/lingmo-dm' 'etc/pam.d/lingmo-dm-greeter' 'etc/pam.d/lingmo-dm-autologin')
 source=("git+https://github.com/LingmoOS/lingmo-dm.git#commit=ad347792c81cea499946d16d9a20a9895c01ad7f"
-        'lingmo-greeter.conf')
-sha256sums=('SKIP' 'SKIP')
+        'lingmo-greeter.conf'
+        'lingmo-dm.pam'
+        'lingmo-dm-greeter.pam'
+        'lingmo-dm-autologin.pam')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 build() {
   cd "lingmo-dm"
@@ -36,6 +40,18 @@ build() {
 package() {
   cd "lingmo-dm"
   DESTDIR="$pkgdir" cmake --install build
+
+  # Upstream ships Debian PAM stacks using "@include common-*". Arch's PAM
+  # rejects that ("illegal module type: @include") and has no common-* files,
+  # so nobody could log in. Replace them with Arch stacks (system-auth and
+  # /etc/locale.conf) that are declared as backups above.
+  install -Dm644 "$srcdir/lingmo-dm.pam"        "$pkgdir/etc/pam.d/lingmo-dm"
+  install -Dm644 "$srcdir/lingmo-dm-greeter.pam" "$pkgdir/etc/pam.d/lingmo-dm-greeter"
+  install -Dm644 "$srcdir/lingmo-dm-autologin.pam" "$pkgdir/etc/pam.d/lingmo-dm-autologin"
+
+  # The upstream unit reads the Debian locale path; on Arch it is empty.
+  local unit="$pkgdir/usr/lib/systemd/system/lingmo-dm.service"
+  [[ -f "$unit" ]] && sed -i 's|/etc/default/locale|/etc/locale.conf|g' "$unit"
 
   # lingmo-dm aborts at startup with "No login screen user lingmo-greeter" if
   # the account is missing. Declare it through sysusers.d so pacman's
