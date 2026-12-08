@@ -1,0 +1,110 @@
+Unable to find image 'archlinux:latest' locally
+latest: Pulling from library/archlinux
+73459c552336: Pulling fs layer
+44f88817fda9: Pulling fs layer
+44f88817fda9: Download complete
+96de4b8dccb7: Download complete
+9fa327d4b362: Download complete
+73459c552336: Download complete
+44f88817fda9: Pull complete
+73459c552336: Pull complete
+Digest: sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
+Status: Downloaded newer image for archlinux:latest
+warning: archlinux-keyring-20261204-1 is up to date -- skipping
+
+[1m==> toolchain[0m
+
+[1m==> disabled 28 pacman hooks (they cannot run in a container)[0m
+
+[1m==> setting up GPG signing for builder[0m
+gpg: keybox '/home/builder/.gnupg/pubring.kbx' created
+gpg: /home/builder/.gnupg/trustdb.gpg: trustdb created
+gpg: key C44206C1C1D0386D: public key "Lingmo Arch <lingmo-arch@users.noreply.github.com>" imported
+gpg: key C44206C1C1D0386D: secret key imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+gpg:       secret keys read: 1
+gpg:   secret keys imported: 1
+
+[1m==> reusing lzfse (1.0-1)[0m
+
+[1m==> building libical3[0m
+==> ERROR: PKGBUILD contains CRLF characters and cannot be sourced.
+[31m==> libical3 FAILED[0m
+
+[1m==> signing packages[0m
+
+[1m==> signing done: 42 signatures[0m
+
+[1m==> packages[0m
+  cadence-1.0.r84076e5f-1-x86_64.pkg.tar.zst          12K
+  libical3-3.0.20-1-x86_64.pkg.tar.zst               808K
+  lingmo-appstore-1.0.r294e3f30-3-x86_64.pkg.tar.zst     388K
+  lingmo-archive-manager-1.0.r8a326a3a-4-x86_64.pkg.tar.zst     192K
+  lingmo-aurora-1.0.ra9fc19b2-5-x86_64.pkg.tar.zst     3.6M
+  lingmo-calculator-1.0.r33d7ec8f-3-x86_64.pkg.tar.zst     136K
+  lingmo-calendar-1.0.r4a7ff854-4-x86_64.pkg.tar.zst     576K
+  lingmo-clock-1.0.r53768ea5-1-x86_64.pkg.tar.zst     244K
+  lingmo-computer-use-1.0.0-2-x86_64.pkg.tar.zst     616K
+  lingmo-core-1.0.r5510977a-4-x86_64.pkg.tar.zst     872K
+  lingmo-cursor-themes-1.0.r40d4de69-1-x86_64.pkg.tar.zst     6.1M
+  lingmo-desktop-1.0-1-any.pkg.tar.zst               8.0K
+  lingmo-disk-manager-1.0.r5795d5e2-1-x86_64.pkg.tar.zst      96K
+  lingmo-dm-1.0.rad347792-5-x86_64.pkg.tar.zst       132K
+  lingmo-filemanager-1.0.r1982b4a2-4-x86_64.pkg.tar.zst     1.6M
+  lingmo-font-viewer-1.0.r558a2610-3-x86_64.pkg.tar.zst     100K
+  lingmo-framework-1.0.r8b34a2ba-3-x86_64.pkg.tar.zst     1.4M
+  lingmo-graphics-1.0.re91e2a48-3-x86_64.pkg.tar.zst     232K
+  lingmo-grub-config-1.0.re9fc3558-1-x86_64.pkg.tar.zst     1.5M
+  lingmo-icon-theme-1.0.r0b6a4bab-1-x86_64.pkg.tar.zst     5.2M
+  lingmo-image-viewer-1.0.rb6724168-1-x86_64.pkg.tar.zst      76K
+  lingmo-image-writer-1.0.r0d0d13b1-1-x86_64.pkg.tar.zst      76K
+  lingmo-initial-setup-1.0.r9966f231-1-x86_64.pkg.tar.zst      48K
+  lingmo-installer-1.0.r520f7d2d-3-x86_64.pkg.tar.zst     4.7M
+  lingmo-music-player-1.0.r35cca982-1-x86_64.pkg.tar.zst      92K
+  lingmo-package-installer-1.0.r0cf5b9e4-1-x86_64.pkg.tar.zst     148K
+  lingmo-photos-1.0.rae303038-4-x86_64.pkg.tar.zst     132K
+  lingmo-plymouth-1.0.rcb80a57d-1-x86_64.pkg.tar.zst      48K
+  lingmo-qt-plugins-1.0.r75654292-3-x86_64.pkg.tar.zst     488K
+  lingmo-reminders-1.0.r28bfaf52-1-x86_64.pkg.tar.zst     312K
+  lingmo-sdk-1.0.rfb667a11-1-x86_64.pkg.tar.zst      4.3M
+  lingmo-search-1.0.r4ece74af-3-x86_64.pkg.tar.zst     100K
+  lingmo-settings-1.0.re8f4a0f9-3-x86_64.pkg.tar.zst     1.4M
+  lingmo-system-monitor-1.0.rc895d585-3-x86_64.pkg.tar.zst     232K
+  lingmo-systemicons-1.0.r7a6738c0-1-x86_64.pkg.tar.zst     5.9M
+  lingmo-terminal-1.0.ra27a462d-3-x86_64.pkg.tar.zst     392K
+  lingmo-text-editor-1.0.re505e773-3-x86_64.pkg.tar.zst     432K
+  lingmo-video-player-1.0.r0306ea33-3-x86_64.pkg.tar.zst     384K
+  lingmo-wallpapers-1.0.r8d4de2c8-1-x86_64.pkg.tar.zst      17M
+  lingmo-wine-1.0.r818561b7-3-x86_64.pkg.tar.zst     140K
+  lzfse-1.0-1-x86_64.pkg.tar.zst                      32K
+  xdg-desktop-portal-lingmo-1.0.rba745962-3-x86_64.pkg.tar.zst     188K
+
+[1m==> verifying the install[0m
+packages
+  [31mFAIL[0m  lingmo-sdk is not installed
+  [31mFAIL[0m  lingmo-framework is not installed
+  [31mFAIL[0m  lingmo-core is not installed
+  [31mFAIL[0m  lingmo-aurora is not installed
+  [31mFAIL[0m  lingmo-dm is not installed
+  [31mFAIL[0m  lingmo-filemanager is not installed
+  [31mFAIL[0m  lingmo-terminal is not installed
+  [31mFAIL[0m  lingmo-settings is not installed
+  [31mFAIL[0m  lingmo-desktop is not installed
+session
+  [31mFAIL[0m  no lingmo wayland-sessions entry
+compositor
+  [31mFAIL[0m  no lingmo-aurora binary on PATH
+display manager
+  [31mFAIL[0m  lingmo-dm.service missing
+libraries
+  [31mFAIL[0m  liblingmo-sdk not in the loader cache
+  [31mFAIL[0m  liblingmo-graphics not in the loader cache
+applications
+  [31mFAIL[0m  only 0 lingmo .desktop entries (expected at least 5)
+unresolved libraries
+  [32mok[0m    no unresolved shared libraries
+
+VERIFY_FAILED
+
+[31mBUILD_FAILED: libical3[0m
