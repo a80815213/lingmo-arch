@@ -28,6 +28,10 @@ WORK="/home/$BUILDER"
 #   lingmo-aurora      the compositor, needs SDK + framework
 ORDER=(
   lzfse
+  # libical 3. Arch's libical 4 turned icalrecurrencetype into an opaque
+  # reference-counted object, which lingmo-calendar has not been ported to
+  # yet. It installs into its own prefix, so it costs nothing to keep here.
+  libical3
   cadence
   lingmo-graphics
   lingmo-sdk
