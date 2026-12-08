@@ -81,12 +81,14 @@ say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 say "toolchain"
 pacman -Syu --noconfirm --needed base-devel sudo git >/dev/null
 
-# Arch's rust package points cargo at /usr/share/cargo/registry for its
-# system-wide registry, but the directory is not created until something
-# populates it. cargo then fails with "failed to read root of directory
-# source: /usr/share/cargo/registry ... No such file or directory" before
-# it can download anything. Create it once here; the builder user can write
-# to it because the whole build runs in the same container.
+# Arch's rust package ships a vendored-source config that replaces crates.io
+# with a local directory (/usr/share/cargo/registry). Nothing populates that
+# directory, so cargo looks for `base64` on disk, finds nothing, and reports
+# "no matching package named `base64` found". Remove the config so cargo
+# downloads from the real crates.io instead.
+for f in /usr/share/cargo/config.toml /usr/share/cargo/config; do
+  [ -f "$f" ] && rm -f "$f" && say "removed $f (vendored cargo source)"
+done
 mkdir -p /usr/share/cargo/registry
 
 # Pacman hooks are written for real machines: they load kernel modules,
