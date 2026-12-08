@@ -24,7 +24,7 @@ build() {
 replace-with = "my-sparse"
 
 [source.my-sparse]
-registry = "https://index.crates.io/"
+registry = "sparse+https://index.crates.io/"
 TOML
   cargo build --release
 }
