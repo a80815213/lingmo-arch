@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-appstore
 pkgver=1.0.r294e3f30
-pkgrel=1
+pkgrel=2
 pkgdesc="lingmo-appstore"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-appstore"
@@ -10,6 +10,7 @@ depends=(
   'curl'
   'lingmo-sdk'
   'polkit'
+    'zlib',
 )
 makedepends=(
   'cmake'

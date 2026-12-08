@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-settings
 pkgver=1.0.re8f4a0f9
-pkgrel=1
+pkgrel=2
 pkgdesc="Lingmo Desktop — lingmo_settings"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_settings"
@@ -10,6 +10,10 @@ depends=(
   'power-profiles-daemon'
   'lingmo-sdk'
   'lingmo-framework'
+    'expat',
+  'fontconfig',
+  'icu',
+  'libxkbcommon',
 )
 makedepends=(
   'cmake'

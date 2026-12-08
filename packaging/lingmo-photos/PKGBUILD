@@ -1,12 +1,14 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-photos
 pkgver=1.0.rae303038
-pkgrel=1
+pkgrel=3
 pkgdesc="lingmo-photos"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-photos"
 license=('GPL-3.0-or-later')
-depends=('lingmo-sdk')
+depends=(  'lingmo-sdk',
+  'glib2',
+)
 makedepends=(
   'cmake'
   'gettext'

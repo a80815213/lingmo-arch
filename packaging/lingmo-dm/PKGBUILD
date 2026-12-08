@@ -1,12 +1,14 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-dm
 pkgver=1.0.rad347792
-pkgrel=1
+pkgrel=3
 pkgdesc="Lingmo Desktop — lingmo-dm"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-dm"
 license=('GPL-3.0-or-later')
-depends=('lingmo-aurora')
+depends=(  'lingmo-aurora',
+  'linux-pam',
+)
 makedepends=(
   'cmake'
   'lingmo-sdk'

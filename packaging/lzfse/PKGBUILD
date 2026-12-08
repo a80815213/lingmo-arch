@@ -8,7 +8,8 @@ pkgdesc="Apple LZFSE compression library and command line tool"
 arch=('x86_64')
 url="https://github.com/lzfse/lzfse"
 license=('BSD-3-Clause')
-depends=()
+depends=(
+)
 makedepends=('cmake' 'git' 'ninja' 'gtest')
 source=("git+https://github.com/lzfse/lzfse.git#tag=lzfse-1.0")
 sha256sums=('SKIP')

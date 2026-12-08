@@ -6,7 +6,8 @@ pkgdesc="Lingmo Desktop — lingmo_wallpapers"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-wallpapers"
 license=('GPL-3.0-or-later')
-depends=()
+depends=(
+)
 makedepends=(
   'cmake'
   'extra-cmake-modules'

@@ -1,17 +1,22 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-filemanager
 pkgver=1.0.r1982b4a2
-pkgrel=1
+pkgrel=3
 pkgdesc="Lingmo Desktop — lingmo_filemanager"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-filemanager"
 license=('GPL-3.0-or-later')
-depends=(
-  'udisks2'
-  'fuse3'
-  'ca-certificates'
-  'lingmo-sdk'
-  'lingmo-framework'
+depends=(  'udisks2',
+  'fuse3',
+  'ca-certificates',
+  'lingmo-sdk',
+  'lingmo-framework',
+  'fontconfig',
+  'freetype2',
+  'icu',
+  'libarchive',
+  'systemd-libs',
+  'zlib',
 )
 makedepends=(
   'cmake'

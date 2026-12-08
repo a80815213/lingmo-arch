@@ -6,7 +6,8 @@ pkgdesc="Lingmo OS image viewer"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-image-viewer"
 license=('GPL-3.0-or-later')
-depends=('lingmo-sdk')
+depends=(  'lingmo-sdk',
+)
 makedepends=(
   'cmake'
   'lingmo-sdk'

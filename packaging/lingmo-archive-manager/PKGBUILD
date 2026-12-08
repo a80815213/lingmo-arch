@@ -1,12 +1,14 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-archive-manager
 pkgver=1.0.r8a326a3a
-pkgrel=2
+pkgrel=3
 pkgdesc="Lingmo OS archive manager"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-archive-manager"
 license=('GPL-3.0-or-later')
-depends=('libarchive' 'lingmo-sdk')
+depends=(  'libarchive',
+  'lingmo-sdk',
+)
 makedepends=(
   'cmake'
   'gettext'

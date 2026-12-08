@@ -6,7 +6,9 @@ pkgdesc="Independent CSS-style theming engine and reference widgets for LingmoOS
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-graphics"
 license=('GPL-3.0-or-later')
-depends=('freetype2' 'libpng')
+depends=(  'freetype2',
+  'libpng',
+)
 makedepends=(
   'cmake'
   'ninja'

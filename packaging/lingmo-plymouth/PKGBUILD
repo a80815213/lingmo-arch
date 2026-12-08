@@ -6,7 +6,8 @@ pkgdesc="Lingmo OS boot background"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-plymouth-theme"
 license=('GPL-3.0-or-later')
-depends=()
+depends=(
+)
 makedepends=('git')
 source=("git+https://github.com/LingmoOS/lingmo-plymouth-theme.git#commit=cb80a57d15545338c4635f4c3b3c03ed693e99f2")
 sha256sums=('SKIP')

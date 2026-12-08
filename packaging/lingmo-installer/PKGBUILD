@@ -1,12 +1,17 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-installer
 pkgver=1.0.r520f7d2d
-pkgrel=1
+pkgrel=2
 pkgdesc="lingmo-installer"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-installer"
 license=('GPL-3.0-or-later')
-depends=('os-prober')
+depends=('os-prober'
+    'kcoreaddons',
+  'kcrash',
+  'qt6-base',
+  'qt6-declarative',
+)
 makedepends=(
   'cmake'
   'cryptsetup'

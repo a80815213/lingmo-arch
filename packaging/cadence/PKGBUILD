@@ -6,7 +6,8 @@ pkgdesc="Cadence is a standalone, header-only C++20 library for deterministic, f
 arch=('x86_64')
 url="https://github.com/LingmoOS/cadence"
 license=('GPL-3.0-or-later')
-depends=()
+depends=(
+)
 makedepends=(
   'cmake'
   'gcc'

@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-framework
 pkgver=1.0.r8b34a2ba
-pkgrel=1
+pkgrel=2
 pkgdesc="Lingmo Desktop — lingmo_framework"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-framework"
@@ -11,7 +11,7 @@ depends=(
   'bluez'
   'gnome-keyring'
   'networkmanager'
-  'pipewire'
+  'libpipewire'
   'pipewire-pulse'
   'upower'
   'wireplumber'

@@ -6,7 +6,8 @@ pkgdesc="Lingmo Desktop — lingmo_icon_theme"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_icon_theme"
 license=('GPL-3.0-or-later')
-depends=()
+depends=(
+)
 makedepends=(
   'cmake'
   'gtk-update-icon-cache'

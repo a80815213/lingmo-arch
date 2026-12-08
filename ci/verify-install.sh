@@ -69,11 +69,22 @@ else
 fi
 
 echo "unresolved libraries"
-# The binary is named alongside the missing library: "not found" alone does
-# not say which package shipped the binary that cannot load.
-broken=$(find /usr/bin /usr/lib -maxdepth 3 -type f -perm -u+x 2>/dev/null \
-    | while read -r bin; do
-        ldd "$bin" 2>/dev/null | grep "not found" | sed "s|^|      $bin: |"
+# Only files owned by the lingmo packages are checked: scanning all of
+# /usr/bin also flags system packages whose optional libraries are not
+# installed in the minimal container (arpd, calamares, ghostscript...),
+# which says nothing about this repository.
+broken=$(pacman -Qq | while read -r p; do
+      case "$p" in
+        lingmo-*|cadence|libical3|lzfse|xdg-desktop-portal-lingmo) ;;
+        *) continue ;;
+      esac
+      pacman -Ql "$p" 2>/dev/null | awk 'NF>1 {print $2}'
+    done | while read -r f; do
+        [ -f "$f" ] || continue
+        case "$f" in
+          *.so*|*.desktop|*.cache|*.mo|*.png|*.svg|*.xml|*.json|*.hook|*.conf|*.service|*.socket|*.directory|*.locale|*.md|*.txt|*.html|*.py|*.sh) continue ;;
+        esac
+        ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|      $f: |"
       done | sort -u | head -30)
 if [ -z "$broken" ]; then
     ok "no unresolved shared libraries"
