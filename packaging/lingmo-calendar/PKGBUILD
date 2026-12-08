@@ -23,13 +23,24 @@ sha256sums=('SKIP')
 
 prepare() {
   cd "lingmo_calendar"
-  # libical 4.0 dropped icaldurationtype_as_int; the value it returned was the
-  # duration in seconds, which icaldurationtype_as_seconds still returns. Only
-  # rewrite the call when the header does not declare it, so this keeps
-  # working against libical 3.x.
+  # libical 4.0 changed three APIs that eventfile.cpp uses. None of the changes
+  # alter behaviour, only how the value is passed, so the rewrites are
+  # mechanical. They are applied only when the installed headers are the 4.x
+  # ones, which keeps the package buildable against libical 3.x as well.
   if ! grep -rq 'icaldurationtype_as_int' /usr/include/libical/ 2>/dev/null; then
-    sed -i 's/icaldurationtype_as_int(/icaldurationtype_as_seconds(/g' \
-      src/eventfile.cpp
+    local f=src/eventfile.cpp
+    # Same value under a new name: the duration in seconds.
+    sed -i 's/icaldurationtype_as_int(/icaldurationtype_as_seconds(/g' "$f"
+    # Renamed; still a deep copy.
+    sed -i 's/icalcomponent_new_clone(/icalcomponent_clone(/g' "$f"
+    # The recurrence rule is now passed and returned by pointer. Every use in
+    # this file reads a field, edits it and hands the rule straight back, so
+    # binding a reference to the returned pointer is the same edit in place.
+    sed -i \
+      -e 's/const icalrecurrencetype rule = icalproperty_get_rrule(\(.*\));/const icalrecurrencetype\& rule = *icalproperty_get_rrule(\1);/' \
+      -e 's/icalrecurrencetype rule = icalproperty_get_rrule(\(.*\));/icalrecurrencetype\& rule = *icalproperty_get_rrule(\1);/' \
+      -e 's/icalproperty_set_rrule(property, rule);/icalproperty_set_rrule(property, \&rule);/' \
+      "$f"
   fi
 }
 
