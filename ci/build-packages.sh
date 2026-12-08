@@ -65,11 +65,13 @@ ORDER=(
   lingmo-font-viewer
   lingmo-music-player
   lingmo-package-installer
+  # lingmo-wine depends on xdg-desktop-portal-lingmo, so the portal has to
+  # be built first. Nothing after it depends on wine.
+  xdg-desktop-portal-lingmo
   lingmo-wine
   lingmo-appstore
   lingmo-initial-setup
   lingmo-installer
-  xdg-desktop-portal-lingmo
   lingmo-computer-use
   lingmo-desktop
 )
