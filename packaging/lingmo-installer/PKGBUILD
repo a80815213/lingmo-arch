@@ -34,6 +34,9 @@ makedepends=(
   'python'
   'qt6-declarative'
   'qt6-base'
+  # Calamares asks for Qt6LinguistTools at configure time; it ships in
+  # qt6-tools, not qt6-base.
+  'qt6-tools'
   'ninja'
   'git'
   'gtest'
