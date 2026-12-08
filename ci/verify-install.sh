@@ -69,8 +69,12 @@ else
 fi
 
 echo "unresolved libraries"
+# The binary is named alongside the missing library: "not found" alone does
+# not say which package shipped the binary that cannot load.
 broken=$(find /usr/bin /usr/lib -maxdepth 3 -type f -perm -u+x 2>/dev/null \
-    | xargs -r ldd 2>/dev/null | grep "not found" | sort -u | head -20 || true)
+    | while read -r bin; do
+        ldd "$bin" 2>/dev/null | grep "not found" | sed "s|^|      $bin: |"
+      done | sort -u | head -30)
 if [ -z "$broken" ]; then
     ok "no unresolved shared libraries"
 else

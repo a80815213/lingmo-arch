@@ -169,10 +169,15 @@ for pkg in "${ORDER[@]}"; do
   wanted "$pkg" || continue
 
   # A package an earlier run already built is reused as it is: rebuilding it
-  # would mean compiling Skia again for nothing. Explicitly requested
-  # packages are always rebuilt.
-  if (( ${#WANT[@]} == 0 )) && ls "$REPO"/"${pkg}"-*.pkg.tar.zst >/dev/null 2>&1; then
-    say "reusing $pkg"
+  # would mean compiling Skia again for nothing. The cached file must match
+  # the current PKGBUILD's pkgver/pkgrel, otherwise the PKGBUILD was changed
+  # (a dependency fixed, a patch added) and the cached build is stale —
+  # reusing it would publish the old package forever.
+  pkgver=$(sed -n 's/^pkgver=//p' "$WORK/packaging/$pkg/PKGBUILD" | tr -d "'")
+  pkgrel=$(sed -n 's/^pkgrel=//p' "$WORK/packaging/$pkg/PKGBUILD" | tr -d "'")
+  if (( ${#WANT[@]} == 0 )) &&
+     ls "$REPO"/"${pkg}-${pkgver}-${pkgrel}-"*.pkg.tar.zst >/dev/null 2>&1; then
+    say "reusing $pkg ($pkgver-$pkgrel)"
     pacman -S --noconfirm --needed "$pkg" >/dev/null
     built+=("$pkg")
     continue
