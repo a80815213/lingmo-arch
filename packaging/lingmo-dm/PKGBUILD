@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-dm
 pkgver=1.0.rad347792
-pkgrel=7
+pkgrel=8
 pkgdesc="Lingmo Desktop — lingmo-dm"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-dm"
@@ -18,7 +18,9 @@ makedepends=(
   'git'
   'gtest'
 )
-backup=('etc/pam.d/lingmo-dm' 'etc/pam.d/lingmo-dm-greeter' 'etc/pam.d/lingmo-dm-autologin')
+# No backup= for the PAM files: they are a hard fix, not user configuration.
+# Marking them backup made pacman keep the broken Debian stacks on upgrade
+# and drop our corrected ones as .pacnew, so login stayed broken.
 source=("git+https://github.com/LingmoOS/lingmo-dm.git#commit=ad347792c81cea499946d16d9a20a9895c01ad7f"
         'lingmo-greeter.conf'
         'lingmo-dm.pam'
@@ -44,7 +46,8 @@ package() {
   # Upstream ships Debian PAM stacks using "@include common-*". Arch's PAM
   # rejects that ("illegal module type: @include") and has no common-* files,
   # so nobody could log in. Replace them with Arch stacks (system-auth and
-  # /etc/locale.conf) that are declared as backups above.
+  # /etc/locale.conf). Deliberately not backup=: these are a hard fix, and a
+  # backup entry makes pacman keep the broken originals on upgrade.
   install -Dm644 "$srcdir/lingmo-dm.pam"        "$pkgdir/etc/pam.d/lingmo-dm"
   install -Dm644 "$srcdir/lingmo-dm-greeter.pam" "$pkgdir/etc/pam.d/lingmo-dm-greeter"
   install -Dm644 "$srcdir/lingmo-dm-autologin.pam" "$pkgdir/etc/pam.d/lingmo-dm-autologin"
