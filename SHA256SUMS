@@ -6,12 +6,12 @@ d8b9045cc4d904c4458abfbd7968cffad68544a00ad7b135255e1c7838502460  ./lingmo-auror
 bd54536ce37a065cb4674a2704a42fe67568bdc443acb47e6aaa826cb632b720  ./lingmo-calculator-1.0.r33d7ec8f-3-x86_64.pkg.tar.zst
 6976ff24995b3a6da3aa604a6ceb016dcd8c5650f27a4fb05d357cc3f595dce9  ./lingmo-calendar-1.0.r4a7ff854-4-x86_64.pkg.tar.zst
 7903acad8cd72994e11fe52e03d4fce8c7086c8cc4eddc638b0e12b6c96bb438  ./lingmo-clock-1.0.r53768ea5-1-x86_64.pkg.tar.zst
-bc9793a4f1d9e64cae5a2e24ec2a75e669abb10f20de7a441200ffc863706ca3  ./lingmo-computer-use-1.0.0-2-x86_64.pkg.tar.zst
+15b3ad2914b6ed6604cf889cd4044c394d37f0a0723cd3ae833c2d2559355b5a  ./lingmo-computer-use-1.0.0-2-x86_64.pkg.tar.zst
 b26d091f9ae8b26b5cc1a052b1a94deeb4f47f8fe11c722143fce28c1193eec1  ./lingmo-core-1.0.r5510977a-4-x86_64.pkg.tar.zst
 3000089f325b860a7f246cbefd057ea58da6233c0967d3edf268d5cda066f7ad  ./lingmo-cursor-themes-1.0.r40d4de69-1-x86_64.pkg.tar.zst
 62b3750be3e888481ca65665e0bd7bcafd8acc131aa406726402e760dc967f3f  ./lingmo-desktop-1.0-1-any.pkg.tar.zst
 a4fd0f029b532942f436c8e81ec3bee7be2b6d922917cc53d99c841dd04c7da4  ./lingmo-disk-manager-1.0.r5795d5e2-1-x86_64.pkg.tar.zst
-0ac5796b899458a9e36c0ec83890ab22d2eedfc684af1b55fb825e89e6164772  ./lingmo-dm-1.0.rad347792-6-x86_64.pkg.tar.zst
+557aea9669a4b20cc74013db3d4f3fc8a3a37c32386de54440d5bfe2a0bbb412  ./lingmo-dm-1.0.rad347792-7-x86_64.pkg.tar.zst
 041bf4a23ead5d755ad75428aa660e23ec3b76da07fdd69f085096897da766ab  ./lingmo-filemanager-1.0.r1982b4a2-5-x86_64.pkg.tar.zst
 29a0621c1c8d3cc0722eb81865c7f0cc8d14d24c92b38339067fef73f1132308  ./lingmo-font-viewer-1.0.r558a2610-3-x86_64.pkg.tar.zst
 52243904e79639211b79c96f7f7a9110823bd3bb8902d3c8a497c5a45f8d7265  ./lingmo-framework-1.0.r8b34a2ba-4-x86_64.pkg.tar.zst
