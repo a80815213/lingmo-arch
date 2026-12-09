@@ -7,12 +7,14 @@ auth    required    pam_nologin.so
 auth    required    pam_succeed_if.so user != root quiet_success
 auth    required    pam_permit.so
 
-account include     system-auth
+account include     system-login
 
+# system-login (not system-auth) includes pam_systemd.so, which opens the
+# logind session and provides XDG_RUNTIME_DIR / DBUS_SESSION_BUS_ADDRESS.
 session optional    pam_keyinit.so force revoke
 session required    pam_limits.so
 session required    pam_loginuid.so
-session include     system-auth
+session include     system-login
 -session optional   pam_gnome_keyring.so auto_start
 
 session required    pam_env.so

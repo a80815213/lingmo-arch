@@ -6,17 +6,21 @@
 
 auth    requisite   pam_nologin.so
 auth    required    pam_succeed_if.so user != root quiet_success
-auth    include     system-auth
+auth    include     system-login
 -auth   optional    pam_gnome_keyring.so
 
-account include     system-auth
+account include     system-login
 
-password include    system-auth
+password include    system-login
 
+# Use system-login (not system-auth): it includes pam_systemd.so, which opens
+# the logind session and injects XDG_RUNTIME_DIR / DBUS_SESSION_BUS_ADDRESS.
+# Without it aurora cannot create its Wayland socket and the login bounces
+# straight back to the greeter.
 session optional    pam_keyinit.so force revoke
 session required    pam_limits.so
 session required    pam_loginuid.so
-session include     system-auth
+session include     system-login
 -session optional   pam_gnome_keyring.so auto_start
 
 # pam_env goes last: what it sets can affect the modules above. Arch keeps
