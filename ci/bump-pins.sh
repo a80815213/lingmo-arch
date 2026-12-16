@@ -18,7 +18,7 @@ set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DRY_RUN="${DRY_RUN:-0}"
-CHANGED=0
+CHANGED=false
 
 # Get the latest commit SHA of a GitHub repo's default branch. /commits/HEAD
 # always resolves to the default branch, so a renamed default branch does not
@@ -98,7 +98,7 @@ text = re.sub(r'^pkgrel=[0-9]+', 'pkgrel=1', text, count=1, flags=re.M)
 # Preserve LF endings (CRLF in PKGBUILD makes makepkg refuse to source it).
 open(path, "wb").write(text.replace("\r\n", "\n").encode("utf-8"))
 PY
-  CHANGED=1
+  CHANGED=true
 done
 
 echo "changed=${CHANGED}"
