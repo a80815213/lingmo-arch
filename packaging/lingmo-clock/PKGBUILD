@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-clock
-pkgver=1.0.rbd9b8a3e
+pkgver=1.0.r53768ea5
 pkgrel=1
 pkgdesc="Clock application for Lingmo OS"
 arch=('x86_64')
@@ -20,7 +20,7 @@ makedepends=(
   'ninja'
   'git'
 )
-source=("git+https://github.com/LingmoOS/lingmo-clock.git#commit=bd9b8a3e1ca8afe3e3ac553c3237f79163e30be6")
+source=("git+https://github.com/LingmoOS/lingmo-clock.git#commit=53768ea56e50142a8ab46031045922e3902ff96a")
 sha256sums=('SKIP')
 
 build() {

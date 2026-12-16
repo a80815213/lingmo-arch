@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-graphics
-pkgver=1.0.ra0e1df7f
-pkgrel=1
+pkgver=1.0.re91e2a48
+pkgrel=3
 pkgdesc="Independent CSS-style theming engine and reference widgets for LingmoOS"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-graphics"
@@ -18,7 +18,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-graphics.git#commit=a0e1df7f9be8b24227e63b03840df8137f260131")
+source=("git+https://github.com/LingmoOS/lingmo-graphics.git#commit=e91e2a4824ce90a87ecc1343915d28ea3eb239ff")
 sha256sums=('SKIP')
 
 build() {

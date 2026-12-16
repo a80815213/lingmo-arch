@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-calculator
-pkgver=1.0.raa4cff1b
-pkgrel=1
+pkgver=1.0.r33d7ec8f
+pkgrel=3
 pkgdesc="lingmo-calculator"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-calculator"
@@ -17,7 +17,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-calculator.git#commit=aa4cff1b1bb617ea32cdada53f0f42412ceb6d7d")
+source=("git+https://github.com/LingmoOS/lingmo-calculator.git#commit=33d7ec8fa78181b02143aa63acea9326674722fd")
 sha256sums=('SKIP')
 
 build() {
