@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-reminders
-pkgver=1.0.r28bfaf52
+pkgver=1.0.rf740289c
 pkgrel=1
 pkgdesc="Reminders for Lingmo OS: smart lists, tickable reminders, flags, due dates and search."
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-reminders.git#commit=28bfaf52ae8ce77c194701a633850a766e88373c")
+source=("git+https://github.com/LingmoOS/lingmo-reminders.git#commit=f740289c7e7e76143f82c8e5042f0835b714a3c2")
 sha256sums=('SKIP')
 
 build() {

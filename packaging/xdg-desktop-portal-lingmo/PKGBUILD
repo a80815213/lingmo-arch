@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=xdg-desktop-portal-lingmo
-pkgver=1.0.rba745962
-pkgrel=3
+pkgver=1.0.rd912c147
+pkgrel=1
 pkgdesc="Lingmo Desktop — xdg_desktop_portal_lingmo"
 arch=('x86_64')
 url="https://github.com/LingmoOS/xdg_desktop_portal_lingmo"
@@ -26,7 +26,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/xdg_desktop_portal_lingmo.git#commit=ba7459624682cc48aba5231bbfdfea14133423c5")
+source=("git+https://github.com/LingmoOS/xdg_desktop_portal_lingmo.git#commit=d912c1474388e8596bf849c27c6f4036c366c734")
 sha256sums=('SKIP')
 
 build() {

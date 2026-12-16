@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-archive-manager
-pkgver=1.0.r8a326a3a
-pkgrel=4
+pkgver=1.0.r473ca71f
+pkgrel=1
 pkgdesc="Lingmo OS archive manager"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-archive-manager"
@@ -19,7 +19,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-archive-manager.git#commit=8a326a3a267e342d25b377d6eb6c55a0e8b20e3b")
+source=("git+https://github.com/LingmoOS/lingmo-archive-manager.git#commit=473ca71f8c114198c55d3183d41cb2b82b54b537")
 sha256sums=('SKIP')
 
 build() {

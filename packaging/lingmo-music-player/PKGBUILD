@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-music-player
-pkgver=1.0.r35cca982
+pkgver=1.0.r419dbe33
 pkgrel=1
 pkgdesc="Native Lingmo music player (libmpv + MPRIS)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-music-player.git#commit=35cca9820a3b1f79986cb3bda7435299337d7a05")
+source=("git+https://github.com/LingmoOS/lingmo-music-player.git#commit=419dbe33b857eae94659deda699e554bd1987d87")
 sha256sums=('SKIP')
 
 build() {

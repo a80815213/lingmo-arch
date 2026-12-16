@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-calendar
-pkgver=1.0.r4a7ff854
-pkgrel=4
+pkgver=1.0.r76aca810
+pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_calendar"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_calendar"
@@ -48,7 +48,7 @@ makedepends=(
   'libjxl'
   'systemd-libs'
 )
-source=("git+https://github.com/LingmoOS/lingmo_calendar.git#commit=4a7ff854628d1c9a438d1d8f5401a4fba078529b")
+source=("git+https://github.com/LingmoOS/lingmo_calendar.git#commit=76aca810b67d8bdc783cccd0c725e658b97b0801")
 sha256sums=('SKIP')
 
 build() {

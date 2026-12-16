@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-grub-config
-pkgver=1.0.re9fc3558
+pkgver=1.0.r6377489c
 pkgrel=1
 pkgdesc="Lingmo's theme and config of grub"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=(  'grub'
 )
 makedepends=('cmake' 'ninja' 'git' 'gtest')
-source=("git+https://github.com/LingmoOS/lingmo-grub-config.git#commit=e9fc35588d7c751f0f35e5365f982860e15487fd")
+source=("git+https://github.com/LingmoOS/lingmo-grub-config.git#commit=6377489cb70f8282f125ad36cdbc69c115a17df0")
 sha256sums=('SKIP')
 
 build() {

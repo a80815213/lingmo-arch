@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-terminal
-pkgver=1.0.ra27a462d
-pkgrel=3
+pkgver=1.0.r1d0b617a
+pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_terminal"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-terminal"
@@ -21,7 +21,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-terminal.git#commit=a27a462d4624cc4a14c321012b156792da167db5")
+source=("git+https://github.com/LingmoOS/lingmo-terminal.git#commit=1d0b617a3b1e8afc7a325c3a29281e6130ba499c")
 sha256sums=('SKIP')
 
 build() {

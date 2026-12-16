@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-photos
-pkgver=1.0.rae303038
-pkgrel=4
+pkgver=1.0.r04c3c17b
+pkgrel=1
 pkgdesc="lingmo-photos"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-photos"
@@ -19,7 +19,7 @@ makedepends=(
   'ninja'
   'git'
 )
-source=("git+https://github.com/LingmoOS/lingmo-photos.git#commit=ae303038f646025be218ea42d06cde32008da6f3")
+source=("git+https://github.com/LingmoOS/lingmo-photos.git#commit=04c3c17bf5290e6f98a7d6ec0855199a94ec5e25")
 sha256sums=('SKIP')
 
 build() {

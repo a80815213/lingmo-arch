@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-system-monitor
-pkgver=1.0.rc895d585
-pkgrel=3
+pkgver=1.0.rc29425a2
+pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_system_monitor"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo_system_monitor"
@@ -18,7 +18,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo_system_monitor.git#commit=c895d5855842420cdddcbc57df29ced804ee9b5c")
+source=("git+https://github.com/LingmoOS/lingmo_system_monitor.git#commit=c29425a293ec151b0700088cb6ed42e338c3d238")
 sha256sums=('SKIP')
 
 build() {

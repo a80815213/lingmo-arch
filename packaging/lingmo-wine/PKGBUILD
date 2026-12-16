@@ -1,7 +1,7 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-wine
-pkgver=1.0.r818561b7
-pkgrel=3
+pkgver=1.0.rd79b9074
+pkgrel=1
 pkgdesc="Native Windows application and Wine environment manager for Lingmo OS"
 arch=('x86_64')
 url="https://github.com/LingmoOS/lingmo-wine"
@@ -49,7 +49,7 @@ makedepends=(
   'libjxl'
   'systemd-libs'
 )
-source=("git+https://github.com/LingmoOS/lingmo-wine.git#commit=818561b792b710c4840b3251726f9f911a1c69df")
+source=("git+https://github.com/LingmoOS/lingmo-wine.git#commit=d79b90742b523d5bae1a476e1c9369e252a0d3c6")
 sha256sums=('SKIP')
 
 build() {
