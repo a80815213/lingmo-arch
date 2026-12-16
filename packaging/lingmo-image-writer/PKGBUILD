@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-image-writer
-pkgver=1.0.r0d0d13b1
+pkgver=1.0.rf1d349c5
 pkgrel=1
 pkgdesc="Native Lingmo image writer for bootable media (dd + UDisks2)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-image-writer.git#commit=0d0d13b1dc48c3bbacd526fb6474f8c21d0a1a3a")
+source=("git+https://github.com/LingmoOS/lingmo-image-writer.git#commit=f1d349c5797e4c99a878fa250b1bfff0fbe3fd4a")
 sha256sums=('SKIP')
 
 build() {

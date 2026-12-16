@@ -82,8 +82,9 @@ path, old, new = sys.argv[1], sys.argv[2], sys.argv[3]
 text = open(path, encoding="utf-8", errors="replace").read()
 text = text.replace("#commit=" + old, "#commit=" + new)
 
-# Most pkgvers embed the short commit after "r": 1.0.r84076e5f. Update it.
-pat = re.compile(r'^(pkgver=[^ \t]*?\.r)[0-9a-f]{8}\b', re.M)
+# Most pkgvers embed the short commit after "r": 1.0.r84076e5f (or a 7-hex
+# variant like 1.0.re863c4f). Replace that hash segment with the new one.
+pat = re.compile(r'^(pkgver=[^ \t]*?\.r)[0-9a-f]{7,8}\b', re.M)
 text, n = pat.subn(lambda m: m.group(1) + new[:8], text, count=1)
 
 # A few pinned packages have a plain version (e.g. 1.0.0) with no r<hash>
