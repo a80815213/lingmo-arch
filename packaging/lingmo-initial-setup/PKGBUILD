@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-initial-setup
-pkgver=1.0.r82317f93
+pkgver=1.0.r6d7fd4e2
 pkgrel=1
 pkgdesc="lingmo-initial-setup"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-initial-setup.git#commit=82317f9334f0a0abad4391e2f03737a5d358dcab")
+source=("git+https://github.com/LingmoOS/lingmo-initial-setup.git#commit=6d7fd4e20ff3da9b27dfe8691366daa7ebb6d7fb")
 sha256sums=('SKIP')
 
 build() {
