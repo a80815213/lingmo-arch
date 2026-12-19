@@ -1,3 +1,4 @@
+f04adb4030a18c109f10879fc0e46f9afb3c9736c85ebfaea43ce099dadebeb6  ./arke-0.14.1rc.1-1-x86_64.pkg.tar.zst
 07dada2d9331c05a4cd449c03f04d99eaa1bb535fc7bdeded4a2036b69d9b234  ./cadence-1.0.r56989683-1-x86_64.pkg.tar.zst
 5c1d2cd04ccd37490dd3c4ec5fafb94a471f3eba448d552a817508c30df6902d  ./libical3-3.0.20-1-x86_64.pkg.tar.zst
 59401e59de6bccf2e844bc05a9084ad96b1ea936e941a55338f4e348f7ad334c  ./lingmo-appstore-1.0.r7d0da074-1-x86_64.pkg.tar.zst
@@ -9,7 +10,7 @@ c1b7913abf3a3fdff9ddfe7958a4820af8ccb0a9d553c4e1bb9ebb0c59dc471c  ./lingmo-auror
 bc34cba897fea7d88bfd194d3e6734251b65a2b36a0d92e1e822d4975b78c4e4  ./lingmo-computer-use-1.0.0-2-x86_64.pkg.tar.zst
 8584c63bab2bc4c01e7cd0966705b13762aa6fcca85b0d4ecdbd06781d483b12  ./lingmo-core-1.0.r1147a3a8-1-x86_64.pkg.tar.zst
 01fe5098a1ebc427516ee7ab42a8bb803455f4d12caba05dd9d41f49fcfda958  ./lingmo-cursor-themes-1.0.r2b89e5e2-1-x86_64.pkg.tar.zst
-62b3750be3e888481ca65665e0bd7bcafd8acc131aa406726402e760dc967f3f  ./lingmo-desktop-1.0-1-any.pkg.tar.zst
+86410c0f7bcc5e37e2f2021a05343cb54a68fd534e6ad6c1a8b72edb9c58cade  ./lingmo-desktop-1.0-2-any.pkg.tar.zst
 4c1f4016526a64e55e609af0852409c3c986e6f56049be91c184ca6319e01fdc  ./lingmo-disk-manager-1.0.rcc5cf670-1-x86_64.pkg.tar.zst
 238391003386e4ad8e03dcda698e27a4cfb2984090a7c6819c853cf787535d16  ./lingmo-dm-1.0.r69503f77-1-x86_64.pkg.tar.zst
 09e508ae96d4a49c96bf78824becf9eff855aa93e276b711dae0507459de2492  ./lingmo-filemanager-1.0.r281c0100-1-x86_64.pkg.tar.zst
