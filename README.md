@@ -206,7 +206,9 @@ GPG 主密钥 `AB61722761CB158D6EA2B979C44206C1C1D0386D`，CI 构建时在容器
 
 本仓库只做打包，不改上游源码。所有包的 `source` 都 pin 到
 `github.com/LingmoOS/<repo>` 的具体 commit，`pkgver` 里的 `r<sha>` 就是那个
-commit 的前 8 位。上游更新后，改 PKGBUILD 里的 `#commit=` 和 `pkgver` 即可。
+commit 的前 8 位。`.github/workflows/bump-pins.yml` 每天自动检查上游并更新
+`#commit=` 与 `pkgver`；`arke` 则跟随 `Koimsurai/Arke` 最新一个带 Linux
+包的 release 资产（版本、下载地址、sha256 一并更新）。
 
 ## 待办
 
