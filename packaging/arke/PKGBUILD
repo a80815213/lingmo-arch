@@ -1,0 +1,41 @@
+# Maintainer: lingmo-arch maintainers <noreply@example.com>
+#
+# Arke (Koimsurai/Arke) is a third-party file manager written in Rust with
+# GPUI, shipped alongside the desktop so one repository installs both.
+# Upstream publishes Linux builds only on release-candidate tags while Linux
+# is in preview, and its Arch package is built on AlmaLinux 9 (glibc 2.34),
+# which runs unchanged on Arch. This package therefore repackages the signed
+# upstream release asset instead of rebuilding it here.
+pkgname=arke
+pkgver=0.14.1rc.1
+pkgrel=1
+pkgdesc="GPU-rendered file manager written in Rust (tabs, preview pane, fast search)"
+arch=('x86_64')
+url="https://github.com/Koimsurai/Arke"
+license=('AGPL-3.0-only')
+depends=(
+  'glibc' 'gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
+  'wayland' 'vulkan-icd-loader'
+)
+optdepends=(
+  'vulkan-driver: GPU rendering'
+  'libglvnd: rendering through EGL where Vulkan is missing'
+  'gst-plugins-base: playing videos in Quick Look'
+  'gst-plugins-good: playing more kinds of video'
+  'gst-libav: playing more kinds of video (H.264, H.265...)'
+)
+makedepends=('zstd')
+# The upstream package is self-contained: binary, video host, desktop entry,
+# icons, AppStream metadata, polkit action, license texts and the
+# /usr/share/arke/packaged-by marker that tells Arke to let pacman update it.
+source=("arke-${pkgver}-linux-x86_64.pkg.tar.zst::https://github.com/Koimsurai/Arke/releases/download/v0.14.1-rc.1/arke-0.14.1-rc.1-linux-x86_64.pkg.tar.zst")
+noextract=("arke-${pkgver}-linux-x86_64.pkg.tar.zst")
+sha256sums=('05e8e0331829d648294b44880f469749abe4572b9865ba80c692ecb1ce792db1')
+options=('!strip')
+
+package() {
+  # Unpack the upstream package as is and drop its makepkg metadata files:
+  # those describe upstream's build, not ours.
+  tar --zstd -xf "$srcdir/arke-${pkgver}-linux-x86_64.pkg.tar.zst" -C "$pkgdir"
+  rm -f "$pkgdir/.PKGINFO" "$pkgdir/.MTREE" "$pkgdir/.BUILDINFO"
+}

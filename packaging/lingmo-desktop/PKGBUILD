@@ -4,7 +4,7 @@
 # that one instead.
 pkgname=lingmo-desktop
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Lingmo desktop environment for Arch Linux (metapackage)"
 arch=('any')
 url="https://github.com/a80815213/lingmo-arch"
@@ -26,6 +26,8 @@ depends=(
   'lingmo-wine' 'lingmo-appstore' 'lingmo-initial-setup' 'lingmo-installer'
   # integration
   'xdg-desktop-portal-lingmo' 'lingmo-computer-use'
+  # third-party file manager shipped with the desktop
+  'arke'
 )
 optdepends=(
   'noto-fonts: Latin and symbol coverage'

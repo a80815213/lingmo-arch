@@ -94,8 +94,8 @@ sudo reboot
 
 ## 包清单
 
-40 个包，顺序即依赖顺序。上游是 39 个独立仓库，这里按仓库一对一拆，
-外加 `lzfse`（见下）。
+43 个包，顺序即依赖顺序。上游是 39 个独立仓库，这里按仓库一对一拆，
+外加 `lzfse`（见下）和随桌面一起安装的第三方文件管理器 `arke`。
 
 | 包 | 说明 |
 |---|---|
@@ -113,6 +113,7 @@ sudo reboot
 | `lingmo-filemanager` / `-terminal` / `-settings` / `-system-monitor` / `-text-editor` / `-video-player` / `-calendar` / `-calculator` / `-clock` / `-photos` / `-search` / `-archive-manager` / `-reminders` / `-image-viewer` / `-image-writer` / `-disk-manager` / `-font-viewer` / `-music-player` / `-package-installer` / `-wine` / `-appstore` / `-initial-setup` / `-installer` | 应用 |
 | `xdg-desktop-portal-lingmo` | 文件选择框、截图、屏幕共享 |
 | `lingmo-computer-use` | MCP server，agent 操控桌面（Rust） |
+| `arke` | 第三方文件管理器（Koimsurai/Arke，Rust + GPUI），随桌面一起安装 |
 | `lingmo-desktop` | 元包，装它等于装整套 |
 
 ## 构建

@@ -11,7 +11,7 @@ bad()  { printf '  \033[31mFAIL\033[0m  %s\n' "$*"; fail=1; }
 
 echo "packages"
 for p in lingmo-sdk lingmo-framework lingmo-core lingmo-aurora lingmo-dm \
-         lingmo-filemanager lingmo-terminal lingmo-settings lingmo-desktop; do
+         lingmo-filemanager lingmo-terminal lingmo-settings lingmo-desktop arke; do
     if pacman -Q "$p" >/dev/null 2>&1; then
         ok "$p $(pacman -Q "$p" | cut -d' ' -f2)"
     else
@@ -59,6 +59,18 @@ for lib in liblingmo-sdk liblingmo-graphics; do
     fi
 done
 
+echo "arke"
+if command -v arke >/dev/null 2>&1; then
+    ok "arke binary: $(arke --version 2>/dev/null | head -1)"
+else
+    bad "arke binary missing"
+fi
+if [ -f /usr/share/applications/io.github.koimsurai.Arke.desktop ]; then
+    ok "arke desktop entry installed"
+else
+    bad "arke desktop entry missing"
+fi
+
 echo "applications"
 count=$(ls /usr/share/applications/*lingmo*.desktop 2>/dev/null | wc -l)
 if [ "$count" -ge 5 ]; then
@@ -80,7 +92,7 @@ broken=$(pacman -Qq | while read -r p; do
         # reports false "not found" hits. The real dependency audit is done
         # by audit_deps.py against published packages; skip this package here.
         lingmo-installer) continue ;;
-        lingmo-*|cadence|libical3|lzfse|xdg-desktop-portal-lingmo) ;;
+        lingmo-*|cadence|libical3|lzfse|xdg-desktop-portal-lingmo|arke) ;;
         *) continue ;;
       esac
       pacman -Ql "$p" 2>/dev/null | awk 'NF>1 {print $2}'

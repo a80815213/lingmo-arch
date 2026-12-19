@@ -73,6 +73,8 @@ ORDER=(
   lingmo-initial-setup
   lingmo-installer
   lingmo-computer-use
+  # Arke is a standalone third-party app; the metapackage pulls it in.
+  arke
   lingmo-desktop
 )
 
