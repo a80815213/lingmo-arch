@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-core
-pkgver=1.0.r1147a3a8
+pkgver=1.0.r403894cc
 pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo-core"
 arch=('x86_64')
@@ -41,7 +41,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-core.git#commit=1147a3a8976ad7d58284194eb52ef20eb39777f4")
+source=("git+https://github.com/LingmoOS/lingmo-core.git#commit=403894cca436c08b116da713ea4db1184fb09dec")
 sha256sums=('SKIP')
 
 build() {

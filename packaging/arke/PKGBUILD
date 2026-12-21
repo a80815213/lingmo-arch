@@ -7,7 +7,7 @@
 # which runs unchanged on Arch. This package therefore repackages the signed
 # upstream release asset instead of rebuilding it here.
 pkgname=arke
-pkgver=0.14.1rc.2
+pkgver=0.14.2rc.1
 pkgrel=1
 pkgdesc="GPU-rendered file manager written in Rust (tabs, preview pane, fast search)"
 arch=('x86_64')
@@ -28,9 +28,9 @@ makedepends=('zstd')
 # The upstream package is self-contained: binary, video host, desktop entry,
 # icons, AppStream metadata, polkit action, license texts and the
 # /usr/share/arke/packaged-by marker that tells Arke to let pacman update it.
-source=("arke-${pkgver}-linux-x86_64.pkg.tar.zst::https://github.com/Koimsurai/Arke/releases/download/v0.14.1-rc.2/arke-0.14.1-rc.2-linux-x86_64.pkg.tar.zst")
+source=("arke-${pkgver}-linux-x86_64.pkg.tar.zst::https://github.com/Koimsurai/Arke/releases/download/v0.14.2-rc.1/arke-0.14.2-rc.1-linux-x86_64.pkg.tar.zst")
 noextract=("arke-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('69cb1d4f9b09f95abde883c93b26a9bb55ae45f34925e596cfc639bf7db3f007')
+sha256sums=('efa93b055f9579a390c81db4a4eea51bde284a765a71d2e772c39ba7a8f89185')
 options=('!strip')
 
 package() {

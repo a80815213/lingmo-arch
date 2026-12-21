@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-systemicons
-pkgver=1.0.r81e70100
+pkgver=1.0.r79ad6b77
 pkgrel=1
 pkgdesc="System default icon theme"
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-systemicons.git#commit=81e70100ee11b5855115ac4701cec771eeb13f4e")
+source=("git+https://github.com/LingmoOS/lingmo-systemicons.git#commit=79ad6b771ef6725a4ec8c38fa1d8454c0f2709c0")
 sha256sums=('SKIP')
 
 build() {
