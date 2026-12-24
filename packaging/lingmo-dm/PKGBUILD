@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-dm
-pkgver=1.0.r69503f77
+pkgver=1.0.r5dc508ec
 pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo-dm"
 arch=('x86_64')
@@ -21,7 +21,7 @@ makedepends=(
 # No backup= for the PAM files: they are a hard fix, not user configuration.
 # Marking them backup made pacman keep the broken Debian stacks on upgrade
 # and drop our corrected ones as .pacnew, so login stayed broken.
-source=("git+https://github.com/LingmoOS/lingmo-dm.git#commit=69503f77895b3908a731f1b6aeb32860babcc000"
+source=("git+https://github.com/LingmoOS/lingmo-dm.git#commit=5dc508ec8e49874965c31534c11dc4ffe2455dbc"
         'lingmo-greeter.conf'
         'lingmo-dm.pam'
         'lingmo-dm-greeter.pam'
