@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-appstore
-pkgver=1.0.r7d0da074
+pkgver=1.0.r6e1c452e
 pkgrel=1
 pkgdesc="lingmo-appstore"
 arch=('x86_64')
@@ -20,7 +20,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-appstore.git#commit=7d0da0743d7dbb5b212944a84ec907f21e1137d2")
+source=("git+https://github.com/LingmoOS/lingmo-appstore.git#commit=6e1c452ebf450b57c203149d0494b3ac3d942a8d")
 sha256sums=('SKIP')
 
 build() {

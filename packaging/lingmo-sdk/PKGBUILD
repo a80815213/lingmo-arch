@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-sdk
-pkgver=1.0.re51be6b6
+pkgver=1.0.r80c60e5b
 pkgrel=1
 pkgdesc="Lingmo Desktop — SDK"
 arch=('x86_64')
@@ -57,7 +57,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-sdk.git#commit=e51be6b6140e06e76ba18eab07e6be564516ee4f")
+source=("git+https://github.com/LingmoOS/lingmo-sdk.git#commit=80c60e5bfbb8489a64e87f5a824f0d7febd39e66")
 sha256sums=('SKIP')
 
 prepare() {
