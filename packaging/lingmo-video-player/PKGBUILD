@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-video-player
-pkgver=1.0.r95d4ec18
+pkgver=1.0.r56265c7c
 pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_video_player"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo_video_player.git#commit=95d4ec18842f5988e435b4f82302634a06426c68")
+source=("git+https://github.com/LingmoOS/lingmo_video_player.git#commit=56265c7c5c3988b87babe67d5568668f920e9e63")
 sha256sums=('SKIP')
 
 build() {

@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-search
-pkgver=1.0.r9aa4999d
+pkgver=1.0.r980971cc
 pkgrel=1
 pkgdesc="Native global search for the Lingmo desktop"
 arch=('x86_64')
@@ -20,7 +20,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-search.git#commit=9aa4999dba803a563aa709fdfb45cc94b537e037")
+source=("git+https://github.com/LingmoOS/lingmo-search.git#commit=980971cc29263429d51d09d6daa95bec9dc59fc8")
 sha256sums=('SKIP')
 
 build() {

@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-qt-plugins
-pkgver=1.0.r5000c847
+pkgver=1.0.raaee2645
 pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_qt_plugins"
 arch=('x86_64')
@@ -49,7 +49,7 @@ makedepends=(
   'gtest'
   'qt6-tools'
 )
-source=("git+https://github.com/LingmoOS/lingmo_qt_plugins.git#commit=5000c84703f97b750e186c884d5682fe41cff4e3")
+source=("git+https://github.com/LingmoOS/lingmo_qt_plugins.git#commit=aaee26452d8246b943b10eccf794a923536c0cfc")
 sha256sums=('SKIP')
 
 build() {

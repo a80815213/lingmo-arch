@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-text-editor
-pkgver=1.0.r8727a491
+pkgver=1.0.r1c24f304
 pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_text_editor"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo_text_editor.git#commit=8727a491efa148969dccc7dd81cff1116bce2bb8")
+source=("git+https://github.com/LingmoOS/lingmo_text_editor.git#commit=1c24f3047363f44a6bc73df816d7960181d2b4d0")
 sha256sums=('SKIP')
 
 build() {

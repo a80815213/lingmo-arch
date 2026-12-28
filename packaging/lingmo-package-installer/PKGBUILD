@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-package-installer
-pkgver=1.0.r103ae0df
+pkgver=1.0.r48502a73
 pkgrel=1
 pkgdesc="A native Lingmo SDK application for opening local Debian .deb files."
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-package-installer.git#commit=103ae0df054afba36e6bc5273ab325af6d644cd9")
+source=("git+https://github.com/LingmoOS/lingmo-package-installer.git#commit=48502a73fb1684ec20659b478d4a45ae84706c0a")
 sha256sums=('SKIP')
 
 build() {

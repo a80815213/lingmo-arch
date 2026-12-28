@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=cadence
-pkgver=1.0.r56989683
+pkgver=1.0.r01008715
 pkgrel=1
 pkgdesc="Cadence is a standalone, header-only C++20 library for deterministic, frame-driven animation"
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/cadence.git#commit=56989683d85badfd18997e45867dc9796cfd52f6")
+source=("git+https://github.com/LingmoOS/cadence.git#commit=01008715c66a6d1dc10c97ffdb5f29d70eda7fba")
 sha256sums=('SKIP')
 
 build() {

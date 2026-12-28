@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-aurora
-pkgver=1.0.r8a178d20
+pkgver=1.0.rdfb2d195
 pkgrel=1
 pkgdesc="The Lingmo Aurora Wayland compositor, with window management, the desktop shell, the lock screen and Xwayland in one ..."
 arch=('x86_64')
@@ -54,7 +54,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/aurora.git#commit=8a178d20efbd5eed540c9ef510c79d9525118223"
+source=("git+https://github.com/LingmoOS/aurora.git#commit=dfb2d195280ad83056e6203d6f1893da960b03bf"
         'lingmo-aurora-drm-wrapper.sh')
 sha256sums=('SKIP' 'SKIP')
 
