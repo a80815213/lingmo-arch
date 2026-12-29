@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-filemanager
-pkgver=1.0.rf20d0a50
+pkgver=1.0.re82f7311
 pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_filemanager"
 arch=('x86_64')
@@ -46,7 +46,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo-filemanager.git#commit=f20d0a506f4be412502f36beb74cbe0168484ad2")
+source=("git+https://github.com/LingmoOS/lingmo-filemanager.git#commit=e82f73112dad5b14ead84f04b62bb2ca30ff1ccf")
 sha256sums=('SKIP')
 
 build() {
