@@ -1,6 +1,6 @@
 # Maintainer: lingmo-arch maintainers <noreply@example.com>
 pkgname=lingmo-settings
-pkgver=1.0.rf0af0280
+pkgver=1.0.rdbfbc129
 pkgrel=1
 pkgdesc="Lingmo Desktop — lingmo_settings"
 arch=('x86_64')
@@ -31,7 +31,7 @@ makedepends=(
   'git'
   'gtest'
 )
-source=("git+https://github.com/LingmoOS/lingmo_settings.git#commit=f0af0280e2573f217f47c70d90999b94a0770eff")
+source=("git+https://github.com/LingmoOS/lingmo_settings.git#commit=dbfbc129bde9ed6387540d4fe43cc4206fcd702b")
 sha256sums=('SKIP')
 
 build() {
